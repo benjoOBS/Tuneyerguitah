@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Email (Not Real)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", Arial, sans-serif;
+    background: #eef3f8; color: #1f2a37; min-height: 100vh;
+    display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px;
+  }
+  .card {
+    background: #fff; width: 100%; max-width: 440px; border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.08); padding: 28px 24px;
+  }
+  .banner {
+    background: #fff4d6; border: 1px solid #f0c94d; color: #7a5a00;
+    border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 18px; text-align: center;
+  }
+  .note { background: #e8f6ee; border: 1px solid #9fd8b5; color: #1d6b3d; border-radius: 10px;
+          padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #5b6878; font-size: 14px; margin: 0 0 20px; }
+  .steps { display: flex; gap: 6px; margin-bottom: 20px; }
+  .steps div { flex: 1; height: 6px; border-radius: 3px; background: #dde4ec; }
+  .steps div.on { background: #2f7de1; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+  input[type=text], input[type=email], input[type=password], input[type=date], textarea {
+    width: 100%; padding: 11px 12px; border: 1px solid #c7d1dc; border-radius: 8px; font-size: 16px; font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 140px; }
+  input:focus, textarea:focus { outline: 2px solid #2f7de1; border-color: transparent; }
+  .row { display: flex; align-items: center; }
+  .row input { border-radius: 8px 0 0 8px; }
+  .domain {
+    padding: 11px 10px; background: #eef3f8; border: 1px solid #c7d1dc; border-left: 0;
+    border-radius: 0 8px 8px 0; font-size: 15px; white-space: nowrap; color: #5b6878;
+  }
+  .hint { font-size: 13px; color: #5b6878; margin-top: 6px; }
+  .err { font-size: 13px; color: #c62828; margin-top: 6px; min-height: 16px; }
+  button {
+    margin-top: 22px; width: 100%; padding: 12px; font-size: 16px; font-weight: 600;
+    border: 0; border-radius: 8px; background: #2f7de1; color: #fff; cursor: pointer;
+  }
+  button.secondary { background: #e3e9f0; color: #1f2a37; margin-top: 10px; }
+  .meter { height: 8px; border-radius: 4px; background: #dde4ec; margin-top: 8px; overflow: hidden; }
+  .meter span { display: block; height: 100%; width: 0; transition: width .2s; }
+  .parentbox { background: #f1f7ff; border: 1px solid #bcd6f7; border-radius: 10px; padding: 14px; margin-top: 8px; }
+  .code {
+    font-size: 26px; letter-spacing: 6px; font-weight: 700; text-align: center;
+    background: #fff; border: 1px dashed #2f7de1; border-radius: 8px; padding: 10px; margin: 10px 0;
+  }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin-top: 12px; font-weight: 400; }
+  .check input { margin-top: 3px; }
+  .done { text-align: center; }
+  .done .addr { font-size: 20px; font-weight: 700; color: #2f7de1; word-break: break-all; margin: 8px 0 16px; }
+  ul.tips { text-align: left; font-size: 14px; padding-left: 20px; line-height: 1.6; }
+  .summary { text-align: left; font-size: 14px; background: #f6f8fa; border-radius: 8px; padding: 12px; margin-top: 12px; }
+  .link { color: #2f7de1; cursor: pointer; text-decoration: underline; }
+  .hidden { display: none !important; }
+
+  /* Mail app */
+  .app { max-width: 600px; padding: 20px 16px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .me { font-size: 13px; color: #5b6878; word-break: break-all; }
+  button.small { width: auto; margin: 0; padding: 7px 12px; font-size: 14px; background: #e3e9f0; color: #1f2a37; }
+  button.small.blue { background: #2f7de1; color: #fff; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .tab { padding: 7px 14px; border-radius: 18px; background: #eef3f8; font-size: 14px; cursor: pointer; }
+  .tab.on { background: #2f7de1; color: #fff; }
+  .count { background: #c62828; color: #fff; border-radius: 10px; padding: 0 7px; font-size: 12px; margin-left: 4px; }
+  .tab.on .count { background: #fff; color: #2f7de1; }
+  .mail { display: flex; gap: 12px; padding: 12px 8px; border-top: 1px solid #e6ebf0; cursor: pointer; }
+  .mail:hover { background: #f6f9fc; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; color: #fff; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .mail .info { flex: 1; min-width: 0; }
+  .mail .top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .mail .top b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mail .subj { font-size: 14px; margin-top: 2px; }
+  .mail .prev { font-size: 13px; color: #5b6878; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mail.unread .top b, .mail.unread .subj { font-weight: 700; }
+  .mail:not(.unread) .top b, .mail:not(.unread) .subj { font-weight: 400; }
+  .mail .date { color: #5b6878; font-size: 12px; white-space: nowrap; }
+  .empty { text-align: center; color: #5b6878; padding: 30px 0; border-top: 1px solid #e6ebf0; }
+  #reader h2 { font-size: 20px; margin: 16px 0 6px; }
+  .from { font-size: 13px; color: #5b6878; border-bottom: 1px solid #e6ebf0; padding-bottom: 10px; word-break: break-all; }
+  .body { font-size: 15px; line-height: 1.65; margin-top: 12px; white-space: normal; }
+  .body.plain { white-space: pre-wrap; }
+  .body blockquote { margin: 12px 0; padding: 10px 14px; background: #f1f7ff; border-left: 4px solid #2f7de1; border-radius: 4px; }
+  .body small { color: #5b6878; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1f2a37; color: #fff;
+           padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 9; }
+  #shareLink { min-height: 90px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="card" id="loginCard">
+  <div class="banner">🛡️ <b>PRACTICE ONLY</b> — this is not a real email. Nothing is sent over the internet.</div>
+  <div class="note hidden" id="importNote"></div>
+  <h1>Practice Mail</h1>
+  <p class="sub">Log in to your practice account</p>
+  <label for="lUser">Username</label>
+  <div class="row">
+    <input type="text" id="lUser" autocomplete="off" oninput="this.value=this.value.toLowerCase()">
+    <span class="domain">@practice.mail</span>
+  </div>
+  <label for="lPw">Password</label>
+  <input type="password" id="lPw" onkeydown="if(event.key==='Enter')login()">
+  <div class="err" id="errL"></div>
+  <button onclick="login()">Log in</button>
+  <button class="secondary" onclick="startSignup()">Create a new account</button>
+</div>
+
+<!-- ================= SIGN UP ================= -->
+<div class="card hidden" id="signupCard">
+  <div class="banner">🛡️ <b>PRACTICE ONLY</b> — this is not a real email. Nothing is sent over the internet.</div>
+
+  <div class="steps"><div id="s1" class="on"></div><div id="s2"></div><div id="s3"></div><div id="s4"></div></div>
+
+  <!-- STEP 1 -->
+  <section id="step1">
+    <h1>Create your practice email</h1>
+    <p class="sub">Step 1: Tell us about you</p>
+    <label for="first">First name</label>
+    <input type="text" id="first" autocomplete="off">
+    <label for="last">Last name</label>
+    <input type="text" id="last" autocomplete="off">
+    <label for="bday">Birthday</label>
+    <input type="date" id="bday">
+    <div class="err" id="err1"></div>
+    <button onclick="goStep2()">Next</button>
+    <button class="secondary" onclick="showLogin()">I already have an account</button>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="step2" class="hidden">
+    <h1>Choose your address</h1>
+    <p class="sub">Step 2: Pick a username and a strong password</p>
+    <label for="user">Username</label>
+    <div class="row">
+      <input type="text" id="user" autocomplete="off" oninput="this.value=this.value.toLowerCase()">
+      <span class="domain">@practice.mail</span>
+    </div>
+    <div class="hint">Letters, numbers and dots only. Tip: don't use your full name and birth year together.</div>
+    <label for="pw">Password</label>
+    <input type="password" id="pw" oninput="rate()">
+    <div class="meter"><span id="bar"></span></div>
+    <div class="hint" id="pwhint">Use at least 8 characters with letters, numbers and a symbol.</div>
+    <label for="pw2">Confirm password</label>
+    <input type="password" id="pw2">
+    <div class="hint">⚠️ Don't use a real password you use anywhere else.</div>
+    <div class="err" id="err2"></div>
+    <button onclick="goStep3()">Next</button>
+    <button class="secondary" onclick="show(1)">Back</button>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step3" class="hidden">
+    <h1>Ask a parent</h1>
+    <p class="sub" id="ageNote">Step 3: Parent or guardian approval</p>
+    <div class="parentbox">
+      <b>👨‍👩‍👦 For the parent or guardian</b>
+      <label for="pemail">Parent's email address</label>
+      <input type="email" id="pemail" autocomplete="off">
+      <button onclick="sendCode()" id="sendBtn">Send approval code</button>
+      <div id="codeArea" class="hidden">
+        <div class="hint">In real life this code goes to the parent's email. For practice, it appears here:</div>
+        <div class="code" id="codeShow"></div>
+        <label for="pcode">Enter the code</label>
+        <input type="text" id="pcode" maxlength="6" autocomplete="off">
+        <label class="check"><input type="checkbox" id="agree">
+          I am the parent/guardian and I allow my child to create this account. I will help manage it.</label>
+      </div>
+    </div>
+    <div class="err" id="err3"></div>
+    <button onclick="goStep4()">Finish</button>
+    <button class="secondary" onclick="show(2)">Back</button>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="step4" class="hidden done">
+    <h1>🎉 Account created!</h1>
+    <p class="sub">Your practice email address is:</p>
+    <div class="addr" id="finalAddr"></div>
+    <b>Remember these safety rules:</b>
+    <ul class="tips">
+      <li>Only a parent should know your password. For this practice activity, a parent will send it to your teacher.</li>
+      <li>Kids under 13 need a parent to set up and manage a real account.</li>
+      <li>Don't open emails or links from people you don't know.</li>
+      <li>Tell a parent or teacher if a message makes you scared or uncomfortable.</li>
+      <li>Don't put your address, school or phone number in emails to strangers.</li>
+    </ul>
+    <div class="summary" id="summary"></div>
+    <button onclick="enterApp()">📬 Open my inbox</button>
+  </section>
+</div>
+
+<!-- ================= MAIL APP ================= -->
+<div class="card app hidden" id="appCard">
+  <div class="banner">🛡️ <b>PRACTICE MAIL</b> — messages stay inside this page.</div>
+  <div class="topbar">
+    <div><b id="meName"></b><div class="me" id="meAddr"></div></div>
+    <div style="display:flex;gap:6px">
+      <button class="small" onclick="openShare()">🔗 Share with teacher</button>
+      <button class="small" onclick="logout()">Log out</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" id="tabInbox" onclick="setFolder('inbox')">Inbox<span class="count" id="unread"></span></div>
+    <div class="tab" id="tabSent" onclick="setFolder('sent')">Sent</div>
+    <div class="tab" style="margin-left:auto;background:#27ae60;color:#fff" onclick="openCompose()">✏️ Compose</div>
+  </div>
+
+  <!-- list -->
+  <div id="list"></div>
+
+  <!-- reader -->
+  <div id="reader" class="hidden">
+    <button class="small" onclick="backToList()">← Back</button>
+    <h2 id="rSubj"></h2>
+    <div class="from" id="rFrom"></div>
+    <div class="body" id="rBody"></div>
+    <button class="small blue" id="replyBtn" style="margin-top:18px" onclick="reply()">↩ Reply</button>
+  </div>
+
+  <!-- compose -->
+  <div id="compose" class="hidden">
+    <button class="small" onclick="backToList()">← Cancel</button>
+    <h2 style="font-size:20px;margin:16px 0 0">New message</h2>
+    <label for="cTo">To</label>
+    <input type="email" id="cTo" autocomplete="off" placeholder="name@practice.mail">
+    <label for="cSubj">Subject</label>
+    <input type="text" id="cSubj" autocomplete="off">
+    <label for="cBody">Message</label>
+    <textarea id="cBody"></textarea>
+    <div class="hint">Tip: always write a subject, a greeting, and your name at the end.</div>
+    <div class="err" id="errC"></div>
+    <button onclick="sendMail()">Send</button>
+  </div>
+
+  <!-- share -->
+  <div id="share" class="hidden">
+    <button class="small" onclick="backToList()">← Back</button>
+    <h2 style="font-size:20px;margin:16px 0 6px">Share with your teacher</h2>
+    <p class="sub" style="margin-bottom:6px">👨‍👩‍👦 <b>Ask a parent</b> to send this link, your username and your password to your teacher. Your teacher opens the link, then logs in.</p>
+    <div class="note hidden" id="fileWarn">⚠️ This page is opened from a file on this computer, so the link will only work after the page is put online (for example on GitHub Pages).</div>
+    <textarea id="shareLink" readonly></textarea>
+    <div class="hint">The link has your account and your sent messages inside it. Nothing is saved on the internet. Make a new link after sending more messages.</div>
+    <button onclick="copyLink()">📋 Copy link</button>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const DOMAIN = "@practice.mail";
+  const STORE = "practiceMail.v1";
+  let memDB = null;          // fallback if the browser blocks storage
+  let me = null;             // logged-in username
+  let folder = "inbox";
+  let current = null;        // message being read
+  let code = "", age = 0;
+
+  // ---------- storage (this device only) ----------
+  function loadDB() {
+    try { return JSON.parse(localStorage.getItem(STORE)) || memDB || { accounts: {} }; }
+    catch (e) { return memDB || { accounts: {} }; }
+  }
+  function saveDB(db) {
+    memDB = db;
+    try { localStorage.setItem(STORE, JSON.stringify(db)); } catch (e) {}
+  }
+  function acct() { return loadDB().accounts[me]; }
+  function updateAcct(fn) { const db = loadDB(); fn(db.accounts[me], db); saveDB(db); }
+
+  // practice-only password scramble (not real security)
+  function hash(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+  function today() { return new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+  function toast(msg) {
+    const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+  }
+  function maskEmail(e) {
+    const [a, b] = e.split("@"); return a[0] + "***@" + b;
+  }
+  function cleanUser(u) { return u.trim().toLowerCase().replace(DOMAIN, ""); }
+
+  // ---------- screens ----------
+  function showOnly(id) {
+    ["loginCard", "signupCard", "appCard"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+    window.scrollTo(0, 0);
+  }
+  function showLogin() { showOnly("loginCard"); }
+  function startSignup() {
+    ["first","last","bday","user","pw","pw2","pemail","pcode"].forEach(i => $(i).value = "");
+    $("agree").checked = false; $("codeArea").classList.add("hidden"); code = "";
+    $("sendBtn").textContent = "Send approval code"; rate();
+    show(1); showOnly("signupCard");
+  }
+
+  // ---------- login ----------
+  function login() {
+    const u = cleanUser($("lUser").value), p = $("lPw").value;
+    const a = loadDB().accounts[u];
+    if (!u || !p) return $("errL").textContent = "Type your username and password.";
+    if (!a) return $("errL").textContent = "No account with that username on this device. Create one, or open your share link.";
+    if (a.pw !== hash(p)) return $("errL").textContent = "Wrong password. Try again.";
+    $("errL").textContent = ""; $("lPw").value = "";
+    me = u; enterApp();
+  }
+  function logout() { me = null; $("lUser").value = ""; $("importNote").classList.add("hidden"); showLogin(); }
+
+  // ---------- sign up ----------
+  function show(n) {
+    for (let i = 1; i <= 4; i++) {
+      $("step" + i).classList.toggle("hidden", i !== n);
+      $("s" + i).classList.toggle("on", i <= n);
+    }
+  }
+  function goStep2() {
+    const f = $("first").value.trim(), l = $("last").value.trim(), b = $("bday").value;
+    if (!f || !l) return $("err1").textContent = "Please type your first and last name.";
+    if (!b) return $("err1").textContent = "Please pick your birthday.";
+    const d = new Date(b), now = new Date();
+    age = now.getFullYear() - d.getFullYear();
+    if (now < new Date(now.getFullYear(), d.getMonth(), d.getDate())) age--;
+    if (age < 3 || age > 100) return $("err1").textContent = "Please check your birthday.";
+    $("err1").textContent = ""; show(2);
+  }
+  function rate() {
+    const p = $("pw").value; let s = 0;
+    if (p.length >= 8) s++;
+    if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
+    if (/\d/.test(p)) s++;
+    if (/[^A-Za-z0-9]/.test(p)) s++;
+    const colors = ["#c62828", "#e67e22", "#f1c40f", "#27ae60", "#1e8449"];
+    const words = ["Too weak", "Weak", "Okay", "Strong", "Very strong"];
+    $("bar").style.width = p ? (s * 25 || 8) + "%" : "0";
+    $("bar").style.background = colors[s];
+    $("pwhint").textContent = p ? "Password strength: " + words[s] : "Use at least 8 characters with letters, numbers and a symbol.";
+    return s;
+  }
+  function goStep3() {
+    const u = $("user").value.trim(), p = $("pw").value, p2 = $("pw2").value;
+    if (!/^[a-z0-9]+(\.[a-z0-9]+)*$/.test(u) || u.length < 4)
+      return $("err2").textContent = "Username needs at least 4 letters/numbers (dots allowed in the middle).";
+    if (loadDB().accounts[u]) return $("err2").textContent = "That username is already taken. Try another one.";
+    if (rate() < 3) return $("err2").textContent = "Make your password stronger before continuing.";
+    if (p !== p2) return $("err2").textContent = "The two passwords don't match.";
+    $("err2").textContent = "";
+    $("ageNote").textContent = age < 13
+      ? "You are " + age + ". Kids under 13 need a parent to approve and manage their account."
+      : "Step 3: Even teens should let a parent know about new accounts.";
+    show(3);
+  }
+  function sendCode() {
+    const pe = $("pemail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pe)) return $("err3").textContent = "Please enter a valid parent email address.";
+    $("err3").textContent = "";
+    code = String(Math.floor(100000 + Math.random() * 900000));
+    $("codeShow").textContent = code;
+    $("codeArea").classList.remove("hidden");
+    $("sendBtn").textContent = "Send a new code";
+  }
+  function goStep4() {
+    if (!code) return $("err3").textContent = "A parent needs to enter their email and get a code first.";
+    if ($("pcode").value.trim() !== code) return $("err3").textContent = "The code is not correct.";
+    if (!$("agree").checked) return $("err3").textContent = "The parent needs to tick the approval box.";
+    $("err3").textContent = "";
+    const u = $("user").value.trim();
+    const a = {
+      user: u, first: $("first").value.trim(), last: $("last").value.trim(), age,
+      pw: hash($("pw").value), parent: maskEmail($("pemail").value.trim()),
+      created: new Date().toLocaleString(), sent: [], inbox: [], read: []
+    };
+    const db = loadDB(); db.accounts[u] = a; saveDB(db);
+    me = u;
+    $("finalAddr").textContent = u + DOMAIN;
+    $("summary").innerHTML =
+      "<b>Name:</b> " + esc(a.first + " " + a.last) +
+      "<br><b>Age:</b> " + age +
+      "<br><b>Approved by parent:</b> " + esc(a.parent) +
+      "<br><b>Created:</b> " + esc(a.created);
+    show(4);
+  }
+
+  // ---------- pretend messages (World English Bible, public domain) ----------
+  const dummy = [
+    { from: "Teacher Grace", user: "teacher.grace", color: "#2f7de1", date: "Dec 3",
+      subj: "Welcome to your new inbox!",
+      body: n => `<p>Hi ${n}!</p>
+        <p>Congratulations on making your first practice email. Did you know Jesus was once a boy your age, too? The Bible says He kept learning and growing:</p>
+        <blockquote>"And Jesus increased in wisdom and stature, and in favor with God and men."<br><small>— Luke 2:52 (WEB)</small></blockquote>
+        <p>Keep learning, keep growing, and always ask a grown-up when you're unsure online.</p>
+        <p>Your teacher,<br>Teacher Grace</p>` },
+    { from: "Kuya Mark (Sunday School)", user: "kuya.mark", color: "#27ae60", date: "Dec 2",
+      subj: "Jesus loves kids!",
+      body: n => `<p>Hello ${n},</p>
+        <p>One day, some people tried to keep children away from Jesus because they thought He was too busy. But Jesus said:</p>
+        <blockquote>"Allow the little children to come to me! Don't forbid them, for God's Kingdom belongs to such as these."<br><small>— Mark 10:14 (WEB)</small></blockquote>
+        <p>You are never too small for Jesus. He always has time for you!</p>
+        <p>See you on Sunday,<br>Kuya Mark</p>` },
+    { from: "Ate Joy", user: "ate.joy", color: "#e67e22", date: "Dec 1",
+      subj: "The best Christmas gift 🎄",
+      body: n => `<p>Hi ${n}!</p>
+        <p>Christmas is coming! Do you know why we celebrate it? The angel told the shepherds the happiest news ever:</p>
+        <blockquote>"For there is born to you today, in David's city, a Savior, who is Christ the Lord."<br><small>— Luke 2:11 (WEB)</small></blockquote>
+        <p>Jesus is the best gift of all. Merry Christmas in advance!</p>
+        <p>Love,<br>Ate Joy</p>` },
+    { from: "Pastor Ben", user: "pastor.ben", color: "#8e44ad", date: "Nov 30",
+      subj: "Why did Jesus come?",
+      body: n => `<p>Dear ${n},</p>
+        <p>This is one of the most famous verses in the whole Bible. Maybe you can memorize it this week!</p>
+        <blockquote>"For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life."<br><small>— John 3:16 (WEB)</small></blockquote>
+        <p>God loves you that much!</p>
+        <p>Blessings,<br>Pastor Ben</p>` },
+    { from: "Tita Ruth", user: "tita.ruth", color: "#c0392b", date: "Nov 28",
+      subj: "Jesus calms the storm ⛵",
+      body: n => `<p>Hi ${n},</p>
+        <p>Once, Jesus and His friends were in a boat when a big storm came. The waves were huge and His friends were very scared. Jesus stood up and said to the wind and the sea:</p>
+        <blockquote>"Peace! Be still!"<br><small>— Mark 4:39 (WEB)</small></blockquote>
+        <p>And everything became calm! When you feel scared, you can pray to Jesus too.</p>
+        <p>Hugs,<br>Tita Ruth</p>` },
+    { from: "Kuya Mark (Sunday School)", user: "kuya.mark", color: "#27ae60", date: "Nov 25",
+      subj: "Lunch for 5,000 people? 🐟🍞",
+      body: n => `<p>Hey ${n}!</p>
+        <p>A boy shared his lunch with Jesus: just five loaves of bread and two small fish. Jesus thanked God for it and fed more than 5,000 people! There were even leftovers (John 6:1–13).</p>
+        <p>When you give what you have to Jesus, even if it's small, He can do amazing things with it.</p>
+        <p>Kuya Mark</p>` },
+    { from: "Teacher Grace", user: "teacher.grace", color: "#2f7de1", date: "Nov 22",
+      subj: "Jesus is the Light ✨",
+      body: n => `<p>Good morning ${n},</p>
+        <p>Have you ever been in a dark room and couldn't see anything? Jesus said:</p>
+        <blockquote>"I am the light of the world. He who follows me will not walk in the darkness, but will have the light of life."<br><small>— John 8:12 (WEB)</small></blockquote>
+        <p>Following Jesus is like having a flashlight that always shows the right way.</p>
+        <p>Teacher Grace</p>` },
+    { from: "Pastor Ben", user: "pastor.ben", color: "#8e44ad", date: "Nov 20",
+      subj: "The Good Shepherd 🐑",
+      body: n => `<p>Dear ${n},</p>
+        <p>A good shepherd knows each of his sheep by name and keeps them safe. Jesus said:</p>
+        <blockquote>"I am the good shepherd. The good shepherd lays down his life for the sheep."<br><small>— John 10:11 (WEB)</small></blockquote>
+        <p>Jesus knows your name, and He takes care of you.</p>
+        <p>Blessings,<br>Pastor Ben</p>` }
+  ];
+  const COLORS = ["#2f7de1","#27ae60","#e67e22","#8e44ad","#c0392b","#16a085","#d35400"];
+  function colorFor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; }
+
+  // build the list of messages for the current folder
+  function messages() {
+    const a = acct(), n = esc(a.first);
+    if (folder === "sent") {
+      return a.sent.slice().reverse().map((m, i) => ({
+        id: "s" + (a.sent.length - 1 - i), name: "To: " + m.to, addr: m.to, color: "#5b6878",
+        date: m.date, subj: m.subj || "(no subject)", html: esc(m.body), plain: true, sent: true
+      }));
+    }
+    const received = a.inbox.slice().reverse().map(m => ({
+      id: m.id, name: m.fromName, addr: m.from, color: colorFor(m.from),
+      date: m.date, subj: m.subj || "(no subject)", html: esc(m.body), plain: true
+    }));
+    const pretend = dummy.map((m, i) => ({
+      id: "d" + i, name: m.from, addr: m.user + DOMAIN, color: m.color,
+      date: m.date, subj: m.subj, html: m.body(n)
+    }));
+    return received.concat(pretend);
+  }
+
+  // ---------- mail app ----------
+  function enterApp() {
+    const a = acct();
+    $("meName").textContent = a.first + " " + a.last;
+    $("meAddr").textContent = a.user + DOMAIN;
+    folder = "inbox"; showOnly("appCard"); backToList();
+  }
+  function setFolder(f) { folder = f; backToList(); }
+  function panel(id) {
+    ["list", "reader", "compose", "share"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+    window.scrollTo(0, 0);
+  }
+  function backToList() {
+    $("tabInbox").classList.toggle("on", folder === "inbox");
+    $("tabSent").classList.toggle("on", folder === "sent");
+    const a = acct(), list = messages();
+    // unread count is always about the inbox
+    const f = folder; folder = "inbox";
+    const inboxUnread = messages().filter(m => !a.read.includes(m.id)).length;
+    folder = f;
+    $("unread").textContent = inboxUnread || "";
+    $("unread").style.display = inboxUnread ? "inline" : "none";
+
+    $("list").innerHTML = list.length ? list.map(m => `
+      <div class="mail ${(m.sent || a.read.includes(m.id)) ? "" : "unread"}" onclick="openMsg('${m.id}')">
+        <div class="avatar" style="background:${m.color}">${esc((m.sent ? m.addr : m.name)[0].toUpperCase())}</div>
+        <div class="info">
+          <div class="top"><b>${esc(m.name)}</b><span class="date">${esc(m.date)}</span></div>
+          <div class="subj">${esc(m.subj)}</div>
+          <div class="prev">${m.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}</div>
+        </div>
+      </div>`).join("")
+      : `<div class="empty">${folder === "sent" ? "You haven't sent any messages yet. Tap ✏️ Compose!" : "No messages."}</div>`;
+    panel("list");
+  }
+  function openMsg(id) {
+    const m = messages().find(x => x.id === id);
+    current = m;
+    if (!m.sent) updateAcct(a => { if (!a.read.includes(id)) a.read.push(id); });
+    $("rSubj").textContent = m.subj;
+    $("rFrom").innerHTML = (m.sent ? "To: " : "From: <b>" + esc(m.name) + "</b> ") +
+      "&lt;" + esc(m.addr) + "&gt; · " + esc(m.date);
+    $("rBody").className = "body" + (m.plain ? " plain" : "");
+    $("rBody").innerHTML = m.html;
+    $("replyBtn").classList.toggle("hidden", !!m.sent);
+    panel("reader");
+  }
+  function openCompose(to = "", subj = "") {
+    $("cTo").value = to; $("cSubj").value = subj; $("cBody").value = ""; $("errC").textContent = "";
+    panel("compose"); (to ? $("cBody") : $("cTo")).focus();
+  }
+  function reply() {
+    const s = current.subj.startsWith("Re: ") ? current.subj : "Re: " + current.subj;
+    openCompose(current.addr, s);
+  }
+  function sendMail() {
+    const to = $("cTo").value.trim().toLowerCase(), subj = $("cSubj").value.trim(), body = $("cBody").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return $("errC").textContent = "Please type a correct email address in “To”.";
+    if (!body) return $("errC").textContent = "Your message is empty.";
+    if (!subj && !confirmNoSubject()) return;
+    const msg = { to, subj, body, date: today() };
+    const db = loadDB(), a = db.accounts[me];
+    a.sent.push(msg);
+    // deliver to another practice account on this same device
+    let delivered = false;
+    if (to.endsWith(DOMAIN)) {
+      const r = db.accounts[to.replace(DOMAIN, "")];
+      if (r) {
+        r.inbox.push({ id: "r" + Date.now(), from: me + DOMAIN, fromName: a.first + " " + a.last, subj, body, date: msg.date });
+        delivered = true;
+      }
+    }
+    saveDB(db);
+    toast(delivered ? "Sent! It arrived in their practice inbox." : "Sent! (Practice only — it was saved in your Sent folder.)");
+    folder = "sent"; backToList();
+  }
+  function confirmNoSubject() {
+    $("errC").textContent = "Please add a subject so people know what your email is about.";
+    return false;
+  }
+
+  // ---------- share with teacher ----------
+  function encode(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let s = ""; bytes.forEach(b => s += String.fromCharCode(b));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decode(str) {
+    str = str.replace(/-/g, "+").replace(/_/g, "/");
+    const s = atob(str), bytes = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function openShare() {
+    const a = acct();
+    const pack = { v: 1, user: a.user, first: a.first, last: a.last, age: a.age, pw: a.pw,
+                   parent: a.parent, created: a.created, sent: a.sent, inbox: a.inbox };
+    $("shareLink").value = location.href.split("#")[0] + "#acct=" + encode(pack);
+    $("fileWarn").classList.toggle("hidden", location.protocol !== "file:");
+    panel("share");
+  }
+  function copyLink() {
+    const t = $("shareLink");
+    const done = () => toast("Link copied!");
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, () => { t.select(); document.execCommand("copy"); done(); });
+    else { t.select(); document.execCommand("copy"); done(); }
+  }
+  function importFromLink() {
+    const m = location.hash.match(/acct=([A-Za-z0-9_-]+)/);
+    if (!m) return;
+    try {
+      const p = decode(m[1]);
+      if (!p.user || !p.pw) throw 0;
+      const db = loadDB();
+      const old = db.accounts[p.user];
+      db.accounts[p.user] = { user: p.user, first: p.first, last: p.last, age: p.age, pw: p.pw,
+        parent: p.parent, created: p.created, sent: p.sent || [], inbox: p.inbox || [], read: old ? old.read : [] };
+      saveDB(db);
+      $("lUser").value = p.user;
+      $("importNote").textContent = "✅ Account " + p.user + DOMAIN + " was opened from a share link. Type the password to log in.";
+      $("importNote").classList.remove("hidden");
+    } catch (e) {
+      $("importNote").textContent = "⚠️ This share link is broken or incomplete. Ask for a new one.";
+      $("importNote").classList.remove("hidden");
+    }
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  importFromLink();
+</script>
+</body>
+</html>
