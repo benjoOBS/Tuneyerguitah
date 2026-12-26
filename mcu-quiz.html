@@ -110,7 +110,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 #ans .out{visibility:hidden}
 #foot{margin-top:16px}
 #note{margin-bottom:14px}#note b,#board h3{display:block;margin:0;font:400 30px/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em}
-#nav{display:flex;gap:10px;position:sticky;bottom:0;margin:14px -16px -22px;padding:10px 16px 14px;background:var(--sun);border-top:4px solid var(--ink);z-index:2}#nav #prev{flex:none}#nav #next{flex:1;font-size:24px}#half{width:100%;margin-top:10px}
+#nav{display:flex;gap:10px;position:sticky;bottom:0;margin:14px -16px -22px;padding:10px 16px 14px;background:var(--sun);border-top:4px solid var(--ink);z-index:2}#nav #prev{flex:none}#nav #next{flex:1;font-size:24px}#clock{font-size:46px;min-height:84px;margin-bottom:14px}#half{width:100%;margin-top:10px}
 #board{margin-top:22px}#late{font-weight:700;text-align:center;margin-top:18px}#board p{margin-bottom:10px}
 #first{font:400 28px/1.15 Bangers,Impact,sans-serif;letter-spacing:.03em;color:var(--red)}
 #ps{display:grid;gap:10px}
@@ -127,10 +127,10 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <div id="dots" aria-hidden="true"></div>
 <div id="bar"><div id="fill"></div></div>
 <div class="panel"><h2 id="q" tabindex="-1"></h2><ol id="ans"></ol>
-<div id="foot"><p id="note" aria-live="polite"></p>
-<button class="go" id="clock"></button>
+<div id="foot"><button class="go" id="clock">GO!</button>
+<p id="note" aria-live="polite"></p>
 <button id="half">Remove 2 wrong choices</button></div></div>
-<div class="panel" id="board"><h3>Players</h3><p id="first" aria-live="polite"></p><p id="hint">Right adds points and rings a bell on their phone. Wrong sounds an alarm. Tap again to undo.</p><div id="ps"></div><button id="clear" class="wide">Clear the buzzers</button></div>
+<div class="panel" id="board"><h3>Players</h3><p id="first" aria-live="polite"></p><p id="hint">Press GO to turn on the buzzers. Right adds points and rings a bell on their phone. Wrong sounds an alarm. Tap again to undo.</p><div id="ps"></div><button id="clear" class="wide">Clear the buzzers</button></div>
 <p id="late"></p>
 <div id="nav"><button id="prev">Previous</button><button id="next" class="go"></button></div>
 </section>
@@ -164,7 +164,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 #final{list-style:none;margin:16px 0 0;padding:0}
 #final li{display:flex;align-items:center;gap:14px;border-top:2px solid var(--ink);padding:10px 0;font-weight:700;font-size:19px;overflow-wrap:anywhere}
 #final i,#final b{font:400 32px/1 Bangers,Impact,sans-serif;flex:none}#final b{margin-left:auto}#final .w i,#final .w b{color:var(--red);font-size:46px}
-#end .go{margin:16px 0 10px}#home,#back{width:100%;margin-bottom:10px}
+#end .go{margin:12px 0 0;min-height:64px}#end #home{margin-top:20px}#end #again{margin-bottom:12px}#back{width:100%;margin-bottom:10px}
 #rev{list-style:none;margin:26px 0 0;padding:0}
 #rev li{border-top:2px solid var(--ink);padding:12px 0}
 #rev b{display:block}
@@ -172,7 +172,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 </style>
 <section id="end" class="wrap" hidden>
 <div class="panel"><h2 id="rank" tabindex="-1"></h2><ol id="final"></ol>
-<button class="go" id="again">Play again</button><button id="back">Back to the last question</button><button id="home">Change players or settings</button>
+<button class="go alt" id="home">Main page: pick another difficulty</button><button class="go" id="again">Play again, same settings</button><button id="back">Back to the last question</button>
 <ul id="rev"></ul><p id="fan">Unofficial fan quiz. Not affiliated with Marvel or Disney.</p></div>
 </section>
 </main>
@@ -2829,7 +2829,26 @@ function tone(type,f,at,len,vol){if(!ac)return;const o=ac.createOscillator(),g=a
 const shake=p=>{try{navigator.vibrate?.(p)}catch{}};
 const bell=()=>{for(const at of[0,.35,.7])for(const[m,v]of[[1,.3],[2.76,.16],[5.4,.07]])tone('sine',880*m,at,1.3,v);shake([80,80,80])};
 const alarm=()=>{for(let i=0;i<4;i++){tone('sawtooth',330,i*.36,.17,.28);tone('sawtooth',233,i*.36+.18,.17,.28)}shake([350,100,350,100,350])};
+const chime=()=>{for(const[m,v]of[[1,.4],[2.76,.18],[5.4,.06]])tone('sine',1175*m,0,1.1,v);shake(200)};
 const ding=()=>{tone('square',660,0,.09,.12);tone('square',990,.1,.16,.12);shake(120)};
+
+/* winner: a short fanfare and confetti */
+const fanfare=()=>{const n=[[523,0,.14],[659,.16,.14],[784,.32,.14],[1047,.48,.34],[784,.86,.14],[1047,1.02,.9]];
+  for(const[f,t,l]of n){tone('triangle',f,t,l,.3);tone('square',f/2,t,l,.05)}
+  for(const f of[659,784,1319])tone('sine',f,1.02,1.8,.16);for(let i=0;i<8;i++)tone('sine',1568+i*180,1.2+i*.09,.5,.07);shake([120,60,120,60,400])};
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.getElementById('conf')?.remove();
+  const c=el('canvas');c.id='conf';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9';document.body.append(c);
+  const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),col=['#e0261b','#1257b8','#ffffff','#17120e','#ff8a00','#1fa84f'];
+  const ps=Array.from({length:170},(_,i)=>({x:i%2?-10:W+10,y:H*.65,vx:(i%2?1:-1)*(W*.25+Math.random()*W*.75),vy:-(H*.55+Math.random()*H*.75),s:7+Math.random()*8,a:Math.random()*6,va:(Math.random()-.5)*12,c:col[i%6]}));
+  let last=performance.now(),t=0;
+  const step=n=>{const d=Math.min((n-last)/1000,.05);last=n;t+=d;x.clearRect(0,0,W,H);
+    for(const p of ps){p.vy+=H*.75*d;p.vx*=1-1.1*d;p.vy=Math.min(p.vy,H*.34);p.x+=p.vx*d+Math.sin(t*4+p.a)*.8;p.y+=p.vy*d;p.a+=p.va*d;
+      x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,Math.cos(p.a*1.7));x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()}
+    if(t<5.5&&c.isConnected)requestAnimationFrame(step);else c.remove()};
+  requestAnimationFrame(step)}
+const party=()=>{fanfare();confetti()};
 
 /* ---------- host ---------- */
 let role='',players=[],S={view:'start'},tick,used=new Set(),room=null,roomState='wait',gone=[],refused={},online=new Set(),seq=0;
@@ -2845,7 +2864,7 @@ function left(){
   $('left').textContent=!f?`All ${t} of these questions have been used. Change the settings above or reset.`:`${f} of ${t} questions still unused.${f<n?` This game will have ${f}.`:''}`;
   $('reset').hidden=!used.size;$('reset').textContent='Reset used questions';
 }
-const cur=()=>S.set[S.i],worth=c=>Q[c.q][0]*100,open=c=>!c.shown&&(!S.secs||c.left>0);
+const cur=()=>S.set[S.i],worth=c=>Q[c.q][0]*100,open=c=>c.run&&!c.shown&&(!S.secs||c.left>0);
 const score=p=>S.set?S.set.reduce((s,c)=>s+(c.win.includes(p)?worth(c):0),0):0;
 const key=()=>S.set?`${S.g}.${S.i}.${cur().t}`:'';
 function show(){
@@ -2894,7 +2913,7 @@ function draw(){
     const l=el('li',null,k===2?'ok':c.out.includes(k)?'out':'');
     l.append(el('i','ABCD'[i]),el('span',q[k]));if(k===2)l.append(el('em','Correct'));return l}));
   $('note').replaceChildren(q[6]);
-  $('clock').hidden=!S.secs||c.run||c.shown||c.buzz.length>0;$('clock').textContent=`Start the ${S.secs}-second timer`;
+  $('clock').hidden=c.run||c.shown;
   $('half').hidden=c.shown||c.out.length>0||c.buzz.length>0;
   $('prev').disabled=!S.i;$('prev').hidden=!S.i;
   $('next').textContent=last?'Show final scores':'Move to next question';
@@ -2929,6 +2948,7 @@ function finish(){
   clearInterval(tick);S.view='end';show();
   const all=players.map((p,i)=>({n:p.n,s:score(i)})).sort((a,b)=>b.s-a.s),top=all[0].s,w=all.filter(x=>x.s===top);
   $('rank').textContent=!top?'No points this time!':w.length>1?'It’s a tie!':`${w[0].n} wins!`;
+  if(top)party();
   $('final').replaceChildren(...all.map(x=>{const l=el('li',null,top&&x.s===top?'w':'');l.append(el('i',1+all.filter(y=>y.s>x.s).length),el('span',x.n),el('b',x.s));return l}));
   $('rev').replaceChildren(...S.set.filter(c=>c.shown).map(c=>{const l=el('li');l.append(el('b',Q[c.q][1]),`${Q[c.q][2]}. Got it: ${c.win.map(p=>players[p].n).join(', ')||'no one'}`);return l}));
   scrollTo(0,0);$('rank').focus({preventScroll:true});
@@ -2938,7 +2958,7 @@ function finish(){
 let queued=false;
 function pub(){if(role!=='host'||!room||queued)return;queued=true;setTimeout(()=>{queued=false;if(role!=='host')return;
   const m={h:host,v:S.view,no:refused};
-  if(S.set){const c=cur();Object.assign(m,{k:key(),i:S.i+1,n:S.set.length,open:open(c)})}
+  if(S.set){const c=cur();Object.assign(m,{k:key(),i:S.i+1,n:S.set.length,open:open(c),run:c.run||c.shown})}
   m.ps=players.map((p,i)=>{const z=S.set?cur().buzz.findIndex(b=>b.p===i):-1;return{n:p.n,id:p.id,s:score(i),z,v:p.v||null}});
   room.emit('state',m).catch(e=>{if(e?.code==='not_permitted'){roomState='off';net()}})},30)}
 
@@ -2970,7 +2990,7 @@ function hear(list){
 }
 
 /* ---------- player's phone ---------- */
-let me={id:uid(),name:'',j:''},H=null,Ht=0,lastV,mine={k:''};
+let me={id:uid(),name:'',j:''},H=null,Ht=0,lastV,lastGo='',partied=false,mine={k:''};
 try{me.id=sessionStorage.mcuId||(sessionStorage.mcuId=me.id);$('jname').value=sessionStorage.mcuName||''}catch{}
 function joinGame(){
   me.name=clean($('jname').value);const code=$('jcode').value.replace(/\D/g,'');if(code.length!==4){$('jmsg').textContent='Type the 4-digit game code.';return}if(!me.name){$('jmsg').textContent='Type your name first.';return}
@@ -2989,8 +3009,13 @@ function state(msg){
   if(!p){const why=d.no?.[me.id];if(why&&Ht-joinedAt>700)return quit(String(why));return phone()}
   const s=p.v?.s||'';
   if(lastV!==undefined&&s!==lastV&&p.v?.ok!=null)p.v.ok?bell():alarm();
-  lastV=s;phone();
+  lastV=s;
+  if(d.v==='game'&&d.open&&lastGo!==d.k){lastGo=d.k;chime()}
+  if(d.v!=='end')partied=false;else if(!partied){partied=true;if(d.ps.some(x=>x.s>0))party()}
+  phone();
 }
+const ending=(d,p,up)=>{const top=Math.max(...d.ps.map(x=>x.s)),w=d.ps.filter(x=>x.s===top);
+  return!top?'Game over!':!up?(w.length>1?'You tied for 1st!':'You win!'):`${w.length>1?'It’s a tie for 1st!':w[0].n+' wins!'} You finished ${nth(up)}`};
 let joinedAt=0,sig='';
 function phone(){
   const d=H,p=d?.ps.find(p=>p.id===me.id),live=p&&d.v==='game';
@@ -3000,10 +3025,10 @@ function phone(){
   const v=live&&p.v?.k===d.k&&p.v.ok!=null?(p.v.ok?'right':'wrong'):'';$('phone').dataset.v=v;
   const in_=live&&(p.z>=0||mine.k===d.k),up=p?d.ps.filter(x=>x.s>p.s).length:0;
   $('stat').textContent=roomState==='off'?'Connection lost':!d?'Looking for the host…':!p?'Joining…':d.v==='start'?'You’re in! Waiting for the host'
-    :d.v==='end'?`You finished ${nth(up)}!`
-    :v?(p.v.ok?'Correct!':'Wrong!'):in_?(p.z===0?'You’re first! Say your answer':p.z>0?`You’re ${nth(p.z)}. Wait for your turn`:'Buzzed!'):d.open?`Question ${d.i} of ${d.n}: listen, then buzz`:'Time’s up!';
+    :d.v==='end'?ending(d,p,up)
+    :v?(p.v.ok?'Correct!':'Wrong!'):in_?(p.z===0?'You’re first! Say your answer':p.z>0?`You’re ${nth(p.z)}. Wait for your turn`:'Buzzed!'):d.open?'GO! Buzz now':!d.run?`Question ${d.i} of ${d.n}: listen and wait for GO`:'Time’s up!';
   $('buzz').hidden=!live;$('buzz').disabled=!live||in_||!d.open;$('buzz').className=in_?'in':'';
-  $('buzz').textContent=live&&p.z>=0?nth(p.z):in_?'…':'Buzz!';
+  $('buzz').textContent=live&&p.z>=0?nth(p.z):in_?'…':live&&!d.run?'Wait':'Buzz!';
   $('sh').hidden=!p;$('sc').replaceChildren(...(p?[...d.ps].sort((a,b)=>b.s-a.s):[]).map(x=>{const l=el('li',null,x.id===me.id?'me':'');
     l.append(el('i',1+d.ps.filter(y=>y.s>x.s).length),el('span',x.n),el('b',x.s));return l}));
 }
@@ -3020,7 +3045,7 @@ $('add').onsubmit=e=>{e.preventDefault();add();$('name').focus()};
 $('play').onclick=$('again').onclick=begin;
 $('setup').addEventListener('change',e=>{if(e.target.type==='radio')left()});
 $('reset').onclick=()=>{const b=$('reset');if(b.textContent==='Tap again to reset'){used.clear();keepUsed();left()}else b.textContent='Tap again to reset'};
-$('clock').onclick=()=>{cur().run=true;draw()};
+$('clock').onclick=()=>{cur().run=true;chime();draw()};
 $('half').onclick=()=>{cur().out=mix([3,4,5]).slice(0,2);draw()};
 $('clear').onclick=()=>{const c=cur();c.buzz=[];c.t++;if(S.secs)c.left=Math.max(c.left,5);draw()};
 $('prev').onclick=()=>go(-1);
