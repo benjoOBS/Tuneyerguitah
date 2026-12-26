@@ -110,7 +110,8 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 #ans .out{visibility:hidden}
 #foot{margin-top:16px}
 #note{margin-bottom:14px}#note b,#board h3{display:block;margin:0;font:400 30px/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em}
-#nav{display:flex;gap:10px;position:sticky;bottom:0;margin:14px -16px -22px;padding:10px 16px 14px;background:var(--sun);border-top:4px solid var(--ink);z-index:2}#nav #prev{flex:none}#nav .dimmed{background:#fff;color:var(--ink)}#nav #next{flex:1;font-size:24px}#clock{font-size:46px;min-height:84px;margin-bottom:14px}#half{width:100%;margin-top:10px}
+#nav{display:flex;gap:10px;position:sticky;bottom:0;margin:14px -16px -22px;padding:10px 16px 14px;background:var(--sun);border-top:4px solid var(--ink);z-index:2}#nav #prev{flex:none}#endgame{min-height:56px;font-size:19px;margin-top:22px}#nav .dimmed{background:#fff;color:var(--ink)}#nav #next{flex:1;font-size:24px}#tie{font:400 28px/1.15 Bangers,Impact,sans-serif;letter-spacing:.03em;color:#fff;background:var(--red);margin:-20px -20px 16px;padding:12px 20px;overflow-wrap:anywhere}
+#clock{font-size:46px;min-height:84px;margin-bottom:14px}#half{width:100%;margin-top:10px}
 #board{margin-top:22px}#late{font-weight:700;text-align:center;margin-top:18px}#board p{margin-bottom:10px}
 #first{font:400 28px/1.15 Bangers,Impact,sans-serif;letter-spacing:.03em;color:var(--red)}
 #ps{display:grid;gap:10px}
@@ -126,12 +127,13 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <div id="top"><span id="count"></span><span id="worth"></span></div>
 <div id="dots" aria-hidden="true"></div>
 <div id="bar"><div id="fill"></div></div>
-<div class="panel"><h2 id="q" tabindex="-1"></h2><ol id="ans"></ol>
+<div class="panel"><p id="tie" hidden></p><h2 id="q" tabindex="-1"></h2><ol id="ans"></ol>
 <div id="foot"><button class="go" id="clock">GO!</button>
 <p id="note" aria-live="polite"></p>
 <button id="half">Remove 2 wrong choices</button></div></div>
 <div class="panel" id="board"><h3>Players</h3><p id="first" aria-live="polite"></p><p id="hint">Press GO to turn on the buzzers. Right adds points and rings a bell on their phone. Wrong sounds an alarm. Tap again to undo.</p><div id="ps"></div><button id="clear" class="wide">Clear the buzzers</button></div>
 <p id="late"></p>
+<button id="endgame" class="wide">End game</button>
 <div id="nav"><button id="prev">Previous</button><button id="next" class="go"></button></div>
 </section>
 
@@ -2813,7 +2815,112 @@ const Q=[
 [3,'Which older super soldier tries to shoot the president in Brave New World?','Isaiah Bradley','John Walker','Bucky Barnes','Alexei Shostakov','His mind was being controlled by the Leader.'],
 [3,'What is the name of the Red Skull’s giant bomber plane?','Valkyrie','Leviathan','Thunderbird','Götterdämmerung','Steve crashes it into the ice.'],
 [3,'Who does Loki send the Destroyer to kill in the first Thor movie?','Thor','Odin','Heimdall','Jane Foster','It attacks a small town in New Mexico.'],
-[3,'What was the name of Drax’s daughter?','Kamaria','Ovette','Lylla','Phyla','Ovette was his wife.']
+[3,'What was the name of Drax’s daughter?','Kamaria','Ovette','Lylla','Phyla','Ovette was his wife.'],
+[1,'What does Spider-Man shoot from his wrists?','Webs','Darts','Lasers','Smoke','In the MCU he makes the web fluid himself.'],
+[1,'What is Hawkeye’s real name?','Clint Barton','Sam Wilson','Scott Lang','Phil Coulson','He has a secret family on a farm.'],
+[1,'What is Captain Marvel’s real name?','Carol Danvers','Maria Rambeau','Hope van Dyne','Jane Foster','She was an Air Force pilot.'],
+[1,'What is Star-Lord’s real name?','Peter Quill','Peter Parker','Steve Rogers','Stephen Strange','He was taken from Earth as a boy.'],
+[1,'What is Captain America’s real name?','Steve Rogers','Bucky Barnes','James Rhodes','Sam Rogers','He starts out small and sickly.'],
+[1,'What shape is in the center of Captain America’s shield?','A star','A circle','An eagle','A letter A','It is a white star on a blue circle.'],
+[1,'What color is the Hulk?','Green','Gray','Purple','Blue','Red Hulk is a different character.'],
+[1,'What does Groot always say?','“I am Groot”','“Groot is here”','“We love Groot”','“Me Groot”','Rocket understands what he means each time.'],
+[1,'Who is the voice of Groot?','Vin Diesel','Dwayne Johnson','Jason Statham','Bradley Cooper','He recorded the line in many languages.'],
+[1,'Who plays Bruce Banner in the Avengers movies?','Mark Ruffalo','Jeremy Renner','Don Cheadle','Paul Rudd','He joined the MCU in 2012.'],
+[1,'Who plays Hawkeye?','Jeremy Renner','Mark Ruffalo','Aaron Taylor-Johnson','Sebastian Stan','He first appears briefly in Thor.'],
+[1,'Who plays Nick Fury?','Samuel L. Jackson','Laurence Fishburne','Morgan Freeman','Denzel Washington','The comics had already drawn a Fury who looked like him.'],
+[1,'Who plays Gamora?','Zoe Saldaña','Karen Gillan','Pom Klementieff','Tessa Thompson','Pom Klementieff plays Mantis.'],
+[1,'Who plays Drax?','Dave Bautista','John Cena','Dwayne Johnson','Vin Diesel','He is a former professional wrestler.'],
+[1,'Who plays Wanda Maximoff?','Elizabeth Olsen','Scarlett Johansson','Emily VanCamp','Cobie Smulders','Cobie Smulders plays Maria Hill.'],
+[1,'Who plays Pepper Potts?','Gwyneth Paltrow','Natalie Portman','Rachel McAdams','Marisa Tomei','Natalie Portman plays Jane Foster.'],
+[1,'Who plays Ant-Man?','Paul Rudd','Michael Peña','Corey Stoll','Jason Sudeikis','He also helped write the first movie.'],
+[1,'What does Thanos wear to hold all the Infinity Stones?','A golden gauntlet','A crown','A belt','A chest plate','It was made by the dwarves of Nidavellir.'],
+[1,'Who does Tony Stark marry?','Pepper Potts','Maria Hill','Natasha Romanoff','Christine Everhart','She first worked as his assistant.'],
+[1,'What does Ant-Man ride to get around when he is tiny?','Flying ants','Toy cars','Paper planes','Mice','He controls them through his helmet.'],
+[1,'What is the Wasp’s real name?','Hope van Dyne','Janet Foster','Cassie Lang','Ava Starr','Her mother was the first Wasp.'],
+[1,'What two colors is Iron Man’s best-known suit?','Red and gold','Red and silver','Blue and gold','Black and red','The very first one was plain gray metal.'],
+[1,'Who is the main villain of The Avengers (2012)?','Loki','Ultron','Thanos','Red Skull','He opens a portal above New York.'],
+[1,'Which villain is an evil robot built by Tony and Bruce?','Ultron','Vision','Jarvis','The Destroyer','He was meant to protect the world.'],
+[1,'Who is the main villain of the first Black Panther movie?','Killmonger','Klaue','M’Baku','Namor','He is T’Challa’s own cousin.'],
+[1,'Who is the main villain of Thor: Ragnarok?','Hela','Surtur','The Grandmaster','Loki','She is Thor’s older sister.'],
+[1,'In what year was The Avengers released?','2012','2010','2014','2008','It was the first team-up movie.'],
+[1,'In what year was Avengers: Endgame released?','2019','2018','2020','2017','It came out one year after Infinity War.'],
+[1,'Who says, “Mr. Stark, I don’t feel so good”?','Peter Parker','Bruce Banner','Bucky Barnes','T’Challa','He turns to dust in Tony’s arms.'],
+[1,'Where do the Avengers take Vision to protect his stone in Infinity War?','Wakanda','Asgard','London','Sokovia','Shuri tries to remove the stone safely.'],
+[1,'What does Peter Quill love listening to?','Old songs on tape','Opera','Radio news','Piano music','The tapes came from his mother.'],
+[1,'What is Captain Marvel’s Goose, at first sight?','A cat','A goose','A dog','A parrot','She has tentacles hidden in her mouth.'],
+[1,'What does Killmonger want to become?','King of Wakanda','An Avenger','President','A god','He wants to send Wakandan weapons around the world.'],
+[1,'Where does the Fantastic Four team get its powers?','In space','In a volcano','Under the sea','In a school lab','Cosmic rays change all four of them.'],
+[2,'Who plays Vision?','Paul Bettany','James Spader','Jude Law','Martin Freeman','He was also the voice of J.A.R.V.I.S.'],
+[2,'Who plays Bucky Barnes?','Sebastian Stan','Anthony Mackie','Daniel Brühl','Frank Grillo','Daniel Brühl plays Zemo.'],
+[2,'Who plays Sam Wilson?','Anthony Mackie','Don Cheadle','Chiwetel Ejiofor','Winston Duke','He first appears jogging in The Winter Soldier.'],
+[2,'Who plays Nebula?','Karen Gillan','Zoe Saldaña','Elizabeth Debicki','Carrie Coon','She shaved her head for the first movie.'],
+[2,'Who plays Killmonger?','Michael B. Jordan','Chadwick Boseman','Sterling K. Brown','Jonathan Majors','Sterling K. Brown plays his father.'],
+[2,'Who plays Valkyrie?','Tessa Thompson','Zoë Kravitz','Lupita Nyong’o','Lashana Lynch','She rules New Asgard after Endgame.'],
+[2,'Who plays Shang-Chi?','Simu Liu','Tony Leung','Henry Golding','Benedict Wong','Tony Leung plays his father.'],
+[2,'Who plays Gorr the God Butcher?','Christian Bale','Mads Mikkelsen','Russell Crowe','Karl Urban','Karl Urban plays Skurge in Ragnarok.'],
+[2,'Who plays Mysterio?','Jake Gyllenhaal','Michael Keaton','Jude Law','Oscar Isaac','Michael Keaton plays the Vulture.'],
+[2,'Who plays Hank Pym?','Michael Douglas','Robert Redford','Jeff Bridges','Kurt Russell','Kurt Russell plays Ego.'],
+[2,'What LEGO set does Ned want to build with Peter?','The Death Star','The Hogwarts castle','Avengers Tower','The Titanic','He drops it when he finds out Peter is Spider-Man.'],
+[2,'What does Thor smash in the diner while shouting “Another!”?','A coffee mug','A plate','A glass of milk','A chair','He simply wanted more coffee.'],
+[2,'What does the Hulk call Loki after smashing him into the floor?','Puny god','Tiny king','Little man','Weak prince','Loki had just been boasting that he is a god.'],
+[2,'What does Steve hold back with his bare arms in Civil War?','A helicopter','A train','A tank','A bus','Bucky is trying to fly away in it.'],
+[2,'Where does Steve fight a group of agents in The Winter Soldier?','In an elevator','In a train','In a stairwell','In a kitchen','He asks if anyone wants to get out first.'],
+[2,'What does Steve whisper to fool the Hydra agents in Endgame?','“Hail Hydra”','“Order 66”','“For the Skull”','“I am Hydra”','They hand him the scepter.'],
+[2,'Who does Steve have to fight in the 2012 part of Endgame?','Himself','Loki','The Hulk','Rumlow','He wins by saying Bucky is alive.'],
+[2,'Who asks, “Why is Gamora?” in Infinity War?','Drax','Mantis','Tony Stark','Rocket','It follows “Where is Gamora?” and “Who is Gamora?”'],
+[2,'Who crashes into Doctor Strange’s house to warn about Thanos?','Bruce Banner','Thor','Wong','Loki','Heimdall sent him to Earth.'],
+[2,'What is teenage Groot always busy with in Infinity War?','A video game','A comic book','A music player','A puzzle','He finally puts it down to help Thor.'],
+[2,'What particles make the time travel in Endgame possible?','Pym Particles','Gamma particles','Stark Particles','Vita-Rays','The team has only enough for one round trip each.'],
+[2,'Who was secretly pretending to be Odin before Ragnarok?','Loki','Skurge','Hela','Heimdall','He even had a play written about himself.'],
+[2,'What do sorcerers wear on their fingers to open portals?','Sling Rings','Power Rings','Star Rings','Mirror Rings','You draw a circle in the air while wearing one.'],
+[2,'What does Goose swallow in Captain Marvel?','The Tesseract','A pager','A Kree gun’s battery','The Mind Stone','She coughs it up on Fury’s desk later.'],
+[2,'Where do people fight for the throne of Wakanda?','At a waterfall','In a volcano','In a stadium','In a mine','It is called Warrior Falls.'],
+[2,'What does Spider-Man grab from Captain America when they first meet?','His shield','His helmet','His belt','His motorcycle','It happens at the airport in Civil War.'],
+[2,'What gets split in half in Spider-Man: Homecoming?','A ferry','An airplane','A bridge','A school bus','Peter tries to hold it together with webs.'],
+[2,'What name does the news give Spider-Man in his black suit in Far From Home?','Night Monkey','Dark Spider','Shadow Man','Black Bug','Ned invents it to protect Peter’s secret.'],
+[2,'Who runs TheDailyBugle.net?','J. Jonah Jameson','Eddie Brock','Robbie Robertson','Christine Everhart','J. K. Simmons plays him again.'],
+[2,'What does Yondu shout while floating down in Vol. 2?','“I’m Mary Poppins, y’all!”','“I’m a bird, boys!”','“Hold on to me!”','“Yondu can fly!”','He has no idea who she is.'],
+[2,'What is the name of the girl Thor raises after Love and Thunder?','Love','Hope','Joy','Torunn','She is played by Chris Hemsworth’s own daughter.'],
+[2,'Which Eternal becomes a Bollywood star?','Kingo','Druig','Gilgamesh','Phastos','He pretends to be several generations of one family.'],
+[2,'Where is Shang-Chi’s first big fight?','On a bus','On a train','In a taxi','On a ferry','He protects a pendant from his mother.'],
+[2,'Who is Shang-Chi’s best friend?','Katy','Xialing','Jade','Wong','They park cars together at a hotel.'],
+[2,'What is the Fantastic Four’s home called?','The Baxter Building','The Stark Tower','The Triskelion','The Sanctum','The Triskelion was the S.H.I.E.L.D. headquarters.'],
+[2,'Where does Sam Wilson fight the Red Hulk?','Washington, D.C.','New York','Los Angeles','Tokyo','They end up among the cherry trees.'],
+[2,'What title does Valkyrie hold in Love and Thunder?','King of New Asgard','Queen of Sakaar','Captain of the guard','Goddess of War','She finds the meetings very boring.'],
+[2,'Which group kidnaps Tony in the first Iron Man?','The Ten Rings','Hydra','A.I.M.','The Red Room','Shang-Chi later shows who really leads it.'],
+[2,'Who becomes the Abomination in The Incredible Hulk?','Emil Blonsky','Samuel Sterns','Thaddeus Ross','Leonard Samson','He later fights Wong in Shang-Chi.'],
+[3,'Who plays Justin Hammer in Iron Man 2?','Sam Rockwell','Mickey Rourke','Guy Pearce','Clark Gregg','Clark Gregg plays Phil Coulson.'],
+[3,'In which US state does Tony meet Harley in Iron Man 3?','Tennessee','Kentucky','Georgia','Texas','The town is called Rose Hill.'],
+[3,'What does A.I.M. stand for?','Advanced Idea Mechanics','Applied Iron Machines','American Institute of Mutation','Artificial Intelligence Movement','Aldrich Killian founded it.'],
+[3,'Who directed the first Thor movie?','Kenneth Branagh','Alan Taylor','Joe Johnston','Louis Leterrier','He is well known for his Shakespeare movies.'],
+[3,'Who directed Captain America: The First Avenger?','Joe Johnston','Joss Whedon','Jon Favreau','Anthony Russo','He also made The Rocketeer.'],
+[3,'Who directed Eternals?','Chloé Zhao','Cate Shortland','Nia DaCosta','Anna Boden','She won the Best Director Oscar for Nomadland.'],
+[3,'Who directed Doctor Strange in the Multiverse of Madness?','Sam Raimi','Scott Derrickson','Jon Watts','Peyton Reed','He also made the first Spider-Man trilogy.'],
+[3,'Who directed Shang-Chi and the Legend of the Ten Rings?','Destin Daniel Cretton','Taika Waititi','Ryan Coogler','Matt Shakman','He went on to direct Spider-Man: Brand New Day.'],
+[3,'In which country is Bruce Banner hiding at the start of The Incredible Hulk?','Brazil','Mexico','India','Canada','He works in a bottling factory in Rio de Janeiro.'],
+[3,'Who is Steve’s neighbor who is really a secret agent?','Sharon Carter','Maria Hill','Peggy Carter','Bobbi Morse','She is Peggy’s niece.'],
+[3,'Which Bible book is named on Nick Fury’s gravestone?','Ezekiel','Psalms','Revelation','Isaiah','It is a nod to Samuel L. Jackson’s role in Pulp Fiction.'],
+[3,'What is Hawkeye’s youngest son named?','Nathaniel','Cooper','Pietro','Lucas','His middle name is Pietro, after Quicksilver.'],
+[3,'Which villain does Doctor Strange fight in his first movie?','Kaecilius','Mordo','Nightmare','Shuma-Gorath','He was once a student of the Ancient One.'],
+[3,'On which street is Doctor Strange’s Sanctum in New York?','Bleecker Street','Fleet Street','Wall Street','Baker Street','The address is 177A Bleecker Street.'],
+[3,'What was Rocket’s subject number?','89P13','42B07','13P89','616R1','The High Evolutionary still calls him that.'],
+[3,'In what year is Peter Quill taken from Earth?','1988','1980','1985','1992','It happens on the night his mother dies.'],
+[3,'In which US state was Peter Quill born?','Missouri','Montana','Ohio','Kansas','He often mentions it with pride.'],
+[3,'Which famous actor plays Loki in the Asgardian play in Ragnarok?','Matt Damon','Ben Affleck','Brad Pitt','George Clooney','He returns in Love and Thunder.'],
+[3,'Which prison does Scott Lang leave at the start of Ant-Man?','San Quentin','Alcatraz','Rikers Island','The Raft','He was jailed for breaking into a company’s systems.'],
+[3,'What is the name of the Kree home planet?','Hala','Skrullos','Xandar','Contraxia','Carol trained there for six years.'],
+[3,'Who was Dr. Wendy Lawson really?','Mar-Vell','Minn-Erva','The Supreme Intelligence','Soren','She was helping the Skrulls.'],
+[3,'In which city are Wanda and Vision attacked in Infinity War?','Edinburgh','London','Dublin','Paris','Captain America comes to save them at the train station.'],
+[3,'What necklace does Peter buy for MJ in Venice?','A black dahlia','A silver spider','A red rose','A blue butterfly','It breaks, but she likes it better that way.'],
+[3,'What is the name of the Eternals’ spaceship?','The Domo','The Arishem','The Olympus','The Benatar','It is a huge black triangle-shaped ship.'],
+[3,'What monster is locked behind the gate in Ta Lo?','The Dweller-in-Darkness','The Great Protector','Fin Fang Foom','Dormammu','It tricks Wenwu with his late wife’s voice.'],
+[3,'On which Earth does Strange meet the Illuminati?','Earth-838','Earth-828','Earth-199','Earth-1610','Captain Carter is one of the members.'],
+[3,'What are the names of Wanda’s two sons?','Billy and Tommy','Peter and Paul','Will and Theo','Luke and Ben','She searches the multiverse for them.'],
+[3,'What is the Haitian name of T’Challa’s son?','Toussaint','Jacques','Henri','Pierre','His Wakandan name is T’Challa, like his father.'],
+[3,'Which actor plays Lord Krylar in Quantumania?','Bill Murray','Jeff Goldblum','Willem Dafoe','Kurt Russell','He is an old friend of Janet.'],
+[3,'On which planet do people speak by singing in The Marvels?','Aladna','Tarnax','Hala','Sakaar','Carol is married to its prince, as a formality.'],
+[3,'Which underground villain helps the Fantastic Four in First Steps?','Mole Man','Tyrannus','The Puppet Master','Red Ghost','He rules Subterranea and shelters people there.'],
+[3,'What special army unit was Zemo from?','EKO Scorpion','Leviathan','Wolf Spider','Black Talon','It was a Sokovian death squad.']
 ];
 const MAX=5,$=i=>document.getElementById(i),pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -2840,9 +2947,9 @@ const fanfare=()=>{const n=[[523,0,.14],[659,.16,.14],[784,.32,.14],[1047,.48,.3
   for(const[f,t,l]of n){tone('triangle',f,t,l,.3);tone('square',f/2,t,l,.05)}
   for(const f of[659,784,1319])tone('sine',f,1.02,1.8,.16);for(let i=0;i<8;i++)tone('sine',1568+i*180,1.2+i*.09,.5,.07);shake([120,60,120,60,400])};
 // a long boat-style horn, tuned to the middle notes that phone speakers play well
-let blast;
+let blast,honks=0;
 function horn(){
-  wake();shake(500);burst();if(!ac)return;
+  wake();shake(500);burst();if(role==='host'){honks++;pub()}if(!ac)return;
   const t=ac.currentTime,L=2.4,g=ac.createGain(),lp=ac.createBiquadFilter(),mid=ac.createBiquadFilter();
   // a new press cuts the old blast short, so repeats stay clear
   if(blast){const b=blast;b.g.gain.cancelScheduledValues(t);b.g.gain.setTargetAtTime(0,t,.02);b.o.forEach(o=>{try{o.stop(t+.12)}catch{}})}
@@ -2855,7 +2962,7 @@ function horn(){
 }
 let bits=[],until=0,running=false;
 function burst(){
-  until=Date.now()+9000;$('horn').hidden=false;
+  until=Date.now()+9000;$('horn').hidden=role!=='host';
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     const W=innerWidth,H=innerHeight,col=['#e0261b','#1257b8','#ffffff','#17120e','#ff8a00','#1fa84f'];
     for(let i=0;i<150;i++)bits.push({x:i%2?-10:W+10,y:H*.65,vx:(i%2?1:-1)*(W*.25+Math.random()*W*.75),vy:-(H*.55+Math.random()*H*.75),s:7+Math.random()*8,a:Math.random()*6,va:(Math.random()-.5)*12,c:col[i%6]});
@@ -2929,7 +3036,7 @@ function begin(){
 function draw(){
   const c=cur(),q=Q[c.q],last=S.i+1===S.set.length;
   if(!used.has(q[1])){used.add(q[1]);keepUsed()}
-  $('count').textContent=`Question ${S.i+1} of ${S.set.length}`;
+  $('count').textContent=c.tie?'Tie breaker!':`Question ${S.i+1} of ${total()}`;
   $('worth').textContent=`${['','Easy','Medium','Hard'][q[0]]}, ${worth(c)} points`;
   $('dots').innerHTML=S.set.map((x,i)=>`<i class="${i===S.i?'c':x.shown?'y':''}"></i>`).join('');
   $('q').textContent=q[1];
@@ -2940,13 +3047,22 @@ function draw(){
   $('clock').hidden=c.run||c.shown;
   $('half').hidden=c.shown||c.out.length>0||c.buzz.length>0;
   $('prev').disabled=!S.i;$('prev').hidden=!S.i;$('next').classList.toggle('dimmed',!c.run&&!c.shown);
-  $('next').textContent=last?'Show final scores':'Move to next question';
   board();clearInterval(tick);$('bar').hidden=!S.secs||c.shown;meter();
   // the clock stops at the first buzz
   if(S.secs&&c.run&&!c.shown&&c.left>0&&!c.buzz.length){let t=Date.now();tick=setInterval(()=>{const n=Date.now();c.left-=Math.min(n-t,1000)/1000;t=n;meter();if(c.left<=0){clearInterval(tick);pub()}},100)}
 }
 function meter(){const c=cur();$('fill').style.width=S.secs?Math.max(0,c.left/S.secs*100)+'%':0;
   if(S.secs&&!c.shown&&c.left<=0&&!$('note').querySelector('b'))$('note').prepend(el('b','Time’s up!'))}
+// everyone sharing first place
+const leaders=()=>{const s=players.map((p,i)=>score(i)),m=Math.max(...s);return s.flatMap((x,i)=>x===m?[i]:[])};
+const total=()=>S.set.filter(c=>!c.tie).length;
+// sudden death: one more question, only for the tied players, until one of them leads
+function tieBreak(tied){
+  const inGame=new Set(S.set.map(c=>c.q)),d=pick('d'),all=Q.map((q,i)=>i).filter(i=>!inGame.has(i)),
+    spoil=all.filter(i=>d||Q[i][7]!=='D'),unused=spoil.filter(i=>!used.has(Q[i][1])),
+    pool=[fresh().filter(i=>!inGame.has(i)),unused,spoil,Q.map((q,i)=>i).filter(i=>d||Q[i][7]!=='D')].find(a=>a.length);
+  S.set.push({q:mix(pool)[0],o:mix([2,3,4,5]),out:[],shown:false,run:false,win:[],bad:[],buzz:[],t:0,left:S.secs,tie:tied});go(1);
+}
 function judge(p,list){
   const c=cur(),on=!c[list].includes(p);
   c.win=c.win.filter(x=>x!==p);c.bad=c.bad.filter(x=>x!==p);if(on)c[list].push(p);
@@ -2955,11 +3071,13 @@ function judge(p,list){
 }
 function board(){
   const c=cur(),q=Q[c.q];
+  $('next').textContent=S.i+1<S.set.length?'Move to next question':leaders().length<2?'Show final scores':c.tie?'Still tied: next tie breaker':'It’s a tie! Go to tie breaker';
+  $('tie').hidden=!c.tie;$('tie').textContent=c.tie?`${c.tie.map(i=>players[i].n).join(' vs ')}. The first right answer wins.`:'';
   $('first').textContent=c.buzz.length?`${players[c.buzz[0].p].n} buzzed first!`:'';$('first').hidden=!c.buzz.length;
   $('clear').hidden=!c.buzz.length||c.shown;
   // whoever buzzed first is at the top
   const rank=i=>{const z=c.buzz.findIndex(b=>b.p===i);return z<0?99+i:z};
-  $('ps').replaceChildren(...players.map((p,i)=>i).sort((a,b)=>rank(a)-rank(b)).map(i=>{
+  $('ps').replaceChildren(...players.map((p,i)=>i).filter(i=>!c.tie||c.tie.includes(i)).sort((a,b)=>rank(a)-rank(b)).map(i=>{
     const p=players[i],a=el('article'),hd=el('header'),z=c.buzz.findIndex(b=>b.p===i),b=c.buzz[z],d=el('div');a.dataset.p=i;
     if(b)hd.append(el('i',nth(z)));hd.append(el('span',p.n),el('b',score(i)));
     const t=b?'Buzzed':p.id?(online.has(p.id)?'Hasn’t buzzed':'Phone disconnected'):'Playing without a phone';
@@ -2971,7 +3089,7 @@ function go(d){S.i+=d;draw();$('q').focus({preventScroll:true});scrollTo(0,0)}
 function finish(){
   clearInterval(tick);S.view='end';show();
   const all=players.map((p,i)=>({n:p.n,s:score(i)})).sort((a,b)=>b.s-a.s),top=all[0].s,w=all.filter(x=>x.s===top);
-  $('rank').textContent=!top?'No points this time!':w.length>1?'It’s a tie!':`${w[0].n} wins!`;
+  $('rank').textContent=!top?'No points this time!':w.length>1?'It’s a tie!':`${w[0].n} wins${S.set.some(c=>c.tie&&c.win.length)?' the tie breaker':''}!`;
   if(top)party();
   $('final').replaceChildren(...all.map(x=>{const l=el('li',null,top&&x.s===top?'w':'');l.append(el('i',1+all.filter(y=>y.s>x.s).length),el('span',x.n),el('b',x.s));return l}));
   $('rev').replaceChildren(...S.set.filter(c=>c.shown).map(c=>{const l=el('li');l.append(el('b',Q[c.q][1]),`${Q[c.q][2]}. Got it: ${c.win.map(p=>players[p].n).join(', ')||'no one'}`);return l}));
@@ -2981,9 +3099,9 @@ function finish(){
 /* host to phones: the whole state each time, so a missed message heals itself */
 let queued=false;
 function pub(){if(role!=='host'||!room||queued)return;queued=true;setTimeout(()=>{queued=false;if(role!=='host')return;
-  const m={h:host,v:S.view,no:refused};
-  if(S.set){const c=cur();Object.assign(m,{k:key(),i:S.i+1,n:S.set.length,open:open(c),run:c.run||c.shown})}
-  m.ps=players.map((p,i)=>{const z=S.set?cur().buzz.findIndex(b=>b.p===i):-1;return{n:p.n,id:p.id,s:score(i),z,v:p.v||null}});
+  const m={h:host,v:S.view,hk:honks,no:refused};
+  if(S.set){const c=cur();Object.assign(m,{k:key(),i:S.i+1,n:total(),tie:!!c.tie,open:open(c),run:c.run||c.shown})}
+  m.ps=players.map((p,i)=>{const z=S.set?cur().buzz.findIndex(b=>b.p===i):-1;return{n:p.n,id:p.id,s:score(i),z,v:p.v||null,out:!!(S.set&&cur().tie&&!cur().tie.includes(i))}});
   room.emit('state',m).catch(e=>{if(e?.code==='not_permitted'){roomState='off';net()}})},30)}
 
 /* phones to host: read everyone's presence */
@@ -3006,7 +3124,7 @@ function hear(list){
     p.j=x.j;delete refused[x.id];
     if(S.view==='game'&&x.k===key()){
       const c=cur(),i=players.indexOf(p);
-      if(!c.buzz.some(b=>b.p===i)&&open(c)){c.buzz.push({p:i});ch=true;if(c.buzz.length===1)first=true}
+      if((!c.tie||c.tie.includes(i))&&!c.buzz.some(b=>b.p===i)&&open(c)){c.buzz.push({p:i});ch=true;if(c.buzz.length===1)first=true}
     }
   }
   if(ch){if(S.view==='game')draw();else people()}
@@ -3014,7 +3132,7 @@ function hear(list){
 }
 
 /* ---------- player's phone ---------- */
-let me={id:uid(),name:'',j:''},H=null,Ht=0,lastV,lastGo='',partied=false,mine={k:''};
+let me={id:uid(),name:'',j:''},H=null,Ht=0,lastV,lastGo='',partied=false,lastHonk=0,mine={k:''};
 try{me.id=sessionStorage.mcuId||(sessionStorage.mcuId=me.id);$('jname').value=sessionStorage.mcuName||''}catch{}
 function joinGame(){
   me.name=clean($('jname').value);const code=$('jcode').value.replace(/\D/g,'');if(code.length!==4){$('jmsg').textContent='Type the 4-digit game code.';return}if(!me.name){$('jmsg').textContent='Type your name first.';return}
@@ -3034,8 +3152,10 @@ function state(msg){
   const s=p.v?.s||'';
   if(lastV!==undefined&&s!==lastV&&p.v?.ok!=null)p.v.ok?bell():alarm();
   lastV=s;
-  if(d.v==='game'&&d.open&&lastGo!==d.k){lastGo=d.k;chime()}
+  if(d.v==='game'&&d.open&&!p.out&&lastGo!==d.k){lastGo=d.k;chime()}
   if(d.v!=='end'){partied=false;calm()}else if(!partied){partied=true;if(d.ps.some(x=>x.s>0))party()}
+  else if(d.hk>lastHonk)horn(); // the host honked: same horn and confetti here
+  lastHonk=d.hk;
   phone();
 }
 const ending=(d,p,up)=>{const top=Math.max(...d.ps.map(x=>x.s)),w=d.ps.filter(x=>x.s===top);
@@ -3050,8 +3170,9 @@ function phone(){
   const in_=live&&(p.z>=0||mine.k===d.k),up=p?d.ps.filter(x=>x.s>p.s).length:0;
   $('stat').textContent=roomState==='off'?'Connection lost':!d?'Looking for the host…':!p?'Joining…':d.v==='start'?'You’re in! Waiting for the host'
     :d.v==='end'?ending(d,p,up)
-    :v?(p.v.ok?'Correct!':'Wrong!'):in_?(p.z===0?'You’re first! Say your answer':p.z>0?`You’re ${nth(p.z)}. Wait for your turn`:'Buzzed!'):d.open?'GO! Buzz now':!d.run?`Question ${d.i} of ${d.n}: listen and wait for GO`:'Time’s up!';
-  $('buzz').hidden=!live;$('buzz').disabled=!live||in_||!d.open;$('buzz').className=in_?'in':'';
+    :p.out?`Tie breaker: ${d.ps.filter(x=>!x.out).map(x=>x.n).join(' vs ')}`
+    :v?(p.v.ok?'Correct!':'Wrong!'):in_?(p.z===0?'You’re first! Say your answer':p.z>0?`You’re ${nth(p.z)}. Wait for your turn`:'Buzzed!'):d.open?'GO! Buzz now':!d.run?`${d.tie?'Tie breaker':`Question ${d.i} of ${d.n}`}: listen and wait for GO`:'Time’s up!';
+  $('buzz').hidden=!live||p.out;$('buzz').disabled=!live||in_||!d.open;$('buzz').className=in_?'in':'';
   $('buzz').textContent=live&&p.z>=0?nth(p.z):in_?'…':live&&!d.run?'Wait':'Buzz!';
   $('sh').hidden=!p;$('sc').replaceChildren(...(p?[...d.ps].sort((a,b)=>b.s-a.s):[]).map(x=>{const l=el('li',null,x.id===me.id?'me':'');
     l.append(el('i',1+d.ps.filter(y=>y.s>x.s).length),el('span',x.n),el('b',x.s));return l}));
@@ -3074,7 +3195,17 @@ $('clock').onclick=()=>{cur().run=true;chime();draw()};
 $('half').onclick=()=>{cur().out=mix([3,4,5]).slice(0,2);draw()};
 $('clear').onclick=()=>{const c=cur();c.buzz=[];c.t++;if(S.secs)c.left=Math.max(c.left,5);draw()};
 $('prev').onclick=()=>go(-1);
-$('next').onclick=()=>{cur().shown=true;S.i+1<S.set.length?go(1):finish()};
+$('next').onclick=()=>{cur().shown=true;if(S.i+1<S.set.length)return go(1);const t=leaders();t.length>1?tieBreak(t):finish()};
+let endT;
+$('endgame').onclick=()=>{
+  const b=$('endgame'),reset=()=>{clearTimeout(endT);b.textContent='End game'};
+  if(b.textContent==='End game'){b.textContent='Tap again to end the game now';endT=setTimeout(reset,4000);return}
+  reset();const c=cur();if(c.run||c.win.length||c.bad.length)c.shown=true;
+  // drop the questions that were never played
+  const n=S.set.findLastIndex(x=>x.shown);S.set.length=Math.max(1,n+1);S.i=S.set.length-1;
+  // a tie still gets its tie breaker; ending again during that one leaves it a tie
+  const t=leaders();if(t.length>1&&score(t[0])>0&&!c.tie)return tieBreak(t);
+  finish()};
 $('back').onclick=()=>{S.view='game';show();go(0)};
 $('home').onclick=()=>{S={view:'start'};show();scrollTo(0,0)};
 setInterval(()=>{pub();if(role==='join2'&&H&&Date.now()-Ht>9000){H=null;phone()}},2000);
