@@ -49,7 +49,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <section id="start">
 <div class="wrap">
 <h1>Family buzzer quiz</h1>
-<p class="lead">You read the questions, and up to 5 players buzz in on their phones. Pick movies, Filipino food, local travel or world landmarks.</p>
+<p class="lead">You read the questions, and up to 5 players buzz in on their phones. Pick movies, Filipino food, local travel, Philippine history or world landmarks.</p>
 <div class="panel" id="pickrole">
 <button class="go" id="behost">Host a game</button>
 <button class="go alt" id="bejoin">Join with this phone</button></div>
@@ -70,6 +70,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <label><input type="radio" name="c" value="2"><span>Philippine delicacies</span></label>
 <label><input type="radio" name="c" value="3"><span>Philippine tourist spots</span></label>
 <label><input type="radio" name="c" value="4"><span>World landmarks (photos)</span></label>
+<label><input type="radio" name="c" value="5"><span>Philippine history</span></label>
 <label><input type="radio" name="c" value="0"><span>Mix of everything</span></label></div></fieldset>
 <fieldset><legend>Difficulty</legend><div class="opts">
 <label><input type="radio" name="lv" value="0" checked><span>Mixed</span></label>
@@ -3185,9 +3186,106 @@ const WORLD=[
 [3,'Blue Mosque','Hagia Sophia','Süleymaniye Mosque','Sheikh Zayed Mosque','It is in Istanbul, Turkey, and has six minarets.','0/03/Istanbul_%2834223582516%29_%28cropped%29.jpg'],
 [3,'Gateway of India','India Gate','Arc de Triomphe','Charminar','It is in Mumbai, beside the sea.','3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg']
 ];
+const HIST=[
+[1,'Who wrote Noli Me Tángere?','Jose Rizal','Andres Bonifacio','Marcelo H. del Pilar','Apolinario Mabini','It was published in Berlin in 1887.'],
+[1,'Which novel is the sequel to Noli Me Tángere?','El Filibusterismo','Florante at Laura','Banaag at Sikat','La Solidaridad','It was published in Ghent, Belgium, in 1891.'],
+[1,'Who founded the Katipunan?','Andres Bonifacio','Emilio Aguinaldo','Jose Rizal','Antonio Luna','He was called the Supremo.'],
+[1,'Who was the first president of the Philippines?','Emilio Aguinaldo','Manuel L. Quezon','Manuel Roxas','Andres Bonifacio','He led the First Philippine Republic from 1899.'],
+[1,'Which chieftain’s warriors defeated Magellan in Mactan?','Lapu-Lapu','Rajah Humabon','Rajah Sulayman','Datu Puti','The battle was on April 27, 1521.'],
+[1,'Which explorer reached the Philippines in 1521?','Ferdinand Magellan','Christopher Columbus','Vasco da Gama','Marco Polo','He was Portuguese, but sailed for Spain.'],
+[1,'After which king was the Philippines named?','Philip II of Spain','Charles I of Spain','Ferdinand of Aragon','Philip IV of France','The name first given was Las Islas Filipinas.'],
+[1,'On what date do Filipinos celebrate Independence Day?','June 12','July 4','August 21','December 30','It marks the declaration in Kawit in 1898.'],
+[1,'On what date do Filipinos remember the death of Jose Rizal?','December 30','June 19','November 30','February 25','He was executed at Bagumbayan in 1896.'],
+[1,'Where was Jose Rizal executed?','Bagumbayan, now Rizal Park','Fort Santiago','Dapitan','Intramuros Plaza','He was shot by a firing squad.'],
+[1,'Who is known as the Mother of the Katipunan, or Tandang Sora?','Melchora Aquino','Gabriela Silang','Teresa Magbanua','Gregoria de Jesus','She fed and cared for the fighters.'],
+[1,'Who wrote the music of the Philippine national anthem?','Julian Felipe','Jose Palma','Ryan Cayabyab','Nicanor Abelardo','It was first played on June 12, 1898.'],
+[1,'Who led the sewing of the first official Philippine flag?','Marcela Agoncillo','Melchora Aquino','Josephine Bracken','Trinidad Tecson','She sewed it in Hong Kong with her daughter Lorenza and Delfina Herbosa.'],
+[1,'What do the three stars on the flag stand for?','Luzon, Visayas and Mindanao','Rizal, Bonifacio and Aguinaldo','Faith, hope and love','Land, sea and air','In the 1898 declaration, the second star stood for Panay.'],
+[1,'How many rays does the sun on the Philippine flag have?','Eight','Six','Ten','Twelve','They stand for the first provinces placed under martial law in 1896.'],
+[1,'Which country ruled the Philippines for more than 300 years?','Spain','Japan','The United States','Portugal','Spanish rule lasted from 1565 to 1898.'],
+[1,'Which country occupied the Philippines during World War II?','Japan','Germany','China','Spain','The occupation lasted from 1942 to 1945.'],
+[1,'Who said, “I shall return”?','Douglas MacArthur','Dwight Eisenhower','Manuel Quezon','George Dewey','He came back in October 1944.'],
+[1,'What religion did the Spaniards bring to the Philippines?','Christianity','Islam','Buddhism','Hinduism','Islam was already in the south long before.'],
+[1,'Who was the first woman president of the Philippines?','Corazon Aquino','Gloria Macapagal Arroyo','Imelda Marcos','Miriam Defensor Santiago','She became president in 1986.'],
+[1,'What is the peaceful 1986 uprising in Manila called?','People Power Revolution','Cry of Pugad Lawin','Battle of Manila','Propaganda Movement','Millions gathered on EDSA.'],
+[1,'What was the Katipunan’s secret goal?','Freedom from Spain','Trade with China','Joining the United States','A new king','It was founded in 1892.'],
+[1,'Who is called the Sublime Paralytic?','Apolinario Mabini','Marcelo H. del Pilar','Graciano Lopez Jaena','Emilio Jacinto','He was the brain behind Aguinaldo’s government.'],
+[1,'What was the old Filipino writing system called?','Baybayin','Abakada','Kanji','Sanskrit','It was used before and during early Spanish times.'],
+[1,'What document did Katipuneros tear up to show their revolt?','Cedula','Passport','Land title','Bible','It was a tax certificate required by Spain.'],
+[1,'What was the ruler of an old barangay called?','Datu','Alipin','Babaylan','Timawa','A babaylan was a spiritual leader.'],
+[1,'Who is on the one-peso coin?','Jose Rizal','Andres Bonifacio','Emilio Aguinaldo','Lapu-Lapu','Bonifacio is on the newer five-peso coin.'],
+[1,'What did Jose Rizal work as, aside from writing?','Eye doctor','Lawyer','Priest','Engineer','He treated his mother’s eyes.'],
+[2,'Who were the three priests executed in 1872?','Gomes, Burgos and Zamora','Rizal, Luna and Jaena','Aglipay, Tamblot and Pelaez','Garcia, Burgos and Pilar','They are remembered as GomBurZa.'],
+[2,'Who is called the Brains of the Katipunan?','Emilio Jacinto','Pio Valenzuela','Antonio Luna','Macario Sakay','He wrote the Kartilya of the Katipunan.'],
+[2,'Which newspaper did Filipino reformers publish in Spain?','La Solidaridad','Kalayaan','El Renacimiento','Diario de Manila','Graciano Lopez Jaena was its first editor.'],
+[2,'What was the newspaper of the Katipunan?','Kalayaan','La Independencia','La Solidaridad','Diariong Tagalog','Only a very few issues came out in 1896.'],
+[2,'Who established the first Spanish settlement, in Cebu, in 1565?','Miguel López de Legazpi','Ruy López de Villalobos','Juan de Salcedo','Martín de Goiti','He later made Manila the capital.'],
+[2,'In what year did Manila become a Spanish city and capital?','1571','1521','1565','1600','Legazpi founded it on June 24.'],
+[2,'Who kept the famous written record of Magellan’s voyage?','Antonio Pigafetta','Juan Sebastián Elcano','Enrique of Malacca','Andrés de Urdaneta','He was an Italian scholar on board.'],
+[2,'Which ship trade linked Manila with Mexico for 250 years?','The Galleon Trade','The Silk Road','The Spice Route','The Parian Trade','The ships sailed between Manila and Acapulco.'],
+[2,'Who led the longest revolt against Spain, in Bohol?','Francisco Dagohoy','Tamblot','Diego Silang','Lakandula','It lasted about 85 years, from 1744.'],
+[2,'Who continued her husband’s revolt in Ilocos in 1763?','Gabriela Silang','Teresa Magbanua','Agueda Kahabagan','Trinidad Tecson','Her husband was Diego Silang.'],
+[2,'Which European power occupied Manila from 1762 to 1764?','Britain','France','The Netherlands','Portugal','It was part of the Seven Years’ War.'],
+[2,'Which treaty passed the Philippines from Spain to the United States?','Treaty of Paris','Treaty of Tordesillas','Treaty of Manila','Pact of Biak-na-Bato','The United States paid 20 million dollars.'],
+[2,'Which agreement paused the fighting between Aguinaldo and Spain in 1897?','Pact of Biak-na-Bato','Treaty of Paris','Malolos Agreement','Jones Law','Aguinaldo then went to Hong Kong.'],
+[2,'Who is the hero of the Battle of Tirad Pass?','Gregorio del Pilar','Antonio Luna','Miguel Malvar','Artemio Ricarte','He was only 24 years old.'],
+[2,'Which general was killed in Cabanatuan in 1899?','Antonio Luna','Gregorio del Pilar','Vicente Lukban','Licerio Geronimo','He was killed by fellow Filipino soldiers.'],
+[2,'What were the first American public school teachers called?','Thomasites','Pensionados','Ilustrados','Peace Corps','They were named after their ship, the USS Thomas.'],
+[2,'Who was the first president of the Philippine Commonwealth?','Manuel L. Quezon','Sergio Osmeña','Jose P. Laurel','Manuel Roxas','He is called the Father of the National Language.'],
+[2,'Who was president during the Japanese-sponsored Second Republic?','Jose P. Laurel','Jorge Vargas','Elpidio Quirino','Sergio Osmeña','He served from 1943 to 1945.'],
+[2,'On what date did the United States recognize Philippine independence?','July 4, 1946','June 12, 1898','November 15, 1935','September 2, 1945','Manuel Roxas was president.'],
+[2,'Which president moved Independence Day from July 4 to June 12?','Diosdado Macapagal','Carlos P. Garcia','Ramon Magsaysay','Ferdinand Marcos','He did it in 1962.'],
+[2,'Which president died in a plane crash in 1957?','Ramon Magsaysay','Manuel Roxas','Elpidio Quirino','Carlos P. Garcia','The plane hit Mount Manunggal in Cebu.'],
+[2,'Which president is known for the Filipino First Policy?','Carlos P. Garcia','Diosdado Macapagal','Manuel Roxas','Joseph Estrada','It favored Filipino businesses.'],
+[2,'In what year was martial law declared by President Marcos?','1972','1965','1981','1986','Proclamation No. 1081 was announced in September.'],
+[2,'Which senator was assassinated at the Manila airport in 1983?','Benigno “Ninoy” Aquino Jr.','Jose W. Diokno','Lorenzo Tañada','Jovito Salonga','The airport now carries his name.'],
+[2,'What was the forced march of prisoners from Bataan in 1942 called?','Bataan Death March','Long March','March to Capas Shrine','Retreat to Corregidor','Tens of thousands of Filipino and American soldiers had to walk.'],
+[2,'What day remembers the fall of Bataan?','April 9','May 6','August 30','October 20','It is called Araw ng Kagitingan.'],
+[2,'Who wrote the poem that became the words of the national anthem?','Jose Palma','Julian Felipe','Francisco Balagtas','Lope K. Santos','His poem was titled Filipinas.'],
+[2,'Who wrote Florante at Laura?','Francisco Balagtas','Jose Corazon de Jesus','Jose Rizal','Lope K. Santos','The poetry contest balagtasan is named after him.'],
+[2,'Where was Jose Rizal sent into exile in 1892?','Dapitan','Marianas','Bohol','Hong Kong','He built a school, a clinic and a water system there.'],
+[2,'What group did Rizal found in Manila in July 1892?','La Liga Filipina','Katipunan','Cuerpo de Compromisarios','Propaganda Movement','He was arrested only a few days later.'],
+[2,'Who painted the prize-winning Spoliarium?','Juan Luna','Felix Resurreccion Hidalgo','Fernando Amorsolo','Damian Domingo','It won a gold medal in Madrid in 1884.'],
+[2,'Which old kingdom or sultanate was centered in Jolo?','Sultanate of Sulu','Sultanate of Maguindanao','Rajahnate of Butuan','Kingdom of Tondo','It was founded in the 1400s.'],
+[2,'Which sultan of Maguindanao fought the Spaniards for many years?','Sultan Kudarat','Sultan Jamalul Kiram','Rajah Sulayman','Rajah Buayan','A province is named after him.'],
+[2,'Who was the last Filipino general to give up his command to the Americans in 1902?','Miguel Malvar','Emilio Aguinaldo','Artemio Ricarte','Antonio Luna','He is from Santo Tomas, Batangas.'],
+[2,'Which American admiral won the Battle of Manila Bay in 1898?','George Dewey','Chester Nimitz','William Halsey','Wesley Merritt','His ships defeated the Spanish fleet in one morning.'],
+[2,'In which town was the First Philippine Republic’s capital set up?','Malolos','Kawit','Biak-na-Bato','Tarlac','Its constitution was approved there in January 1899.'],
+[2,'How were workers called for forced labor under Spain?','Polista','Principalia','Encomendero','Gobernadorcillo','The system was called polo y servicio.'],
+[2,'Who led the guerrilla group Hukbalahap during World War II?','Luis Taruc','Ramon Magsaysay','Marcos Agustin','Wenceslao Vinzons','The name is short for Hukbo ng Bayan Laban sa Hapon.'],
+[2,'Which Filipino became president of the UN General Assembly in 1949?','Carlos P. Romulo','Salvador P. Lopez','Jose Abad Santos','Claro M. Recto','He was also a soldier and a Pulitzer Prize winner.'],
+[3,'What is the oldest known dated document found in the Philippines?','Laguna Copperplate Inscription','Code of Kalantiaw','Boxer Codex','Doctrina Christiana','Its date matches the year 900.'],
+[3,'What was one of the first books printed in the Philippines, in 1593?','Doctrina Christiana','Barlaan at Josaphat','Pasyong Mahal','Urbana at Felisa','It had both Spanish and Tagalog, some in baybayin.'],
+[3,'Which supposed old law code was later shown to be a hoax?','Code of Kalantiaw','Kartilya','Code of Maragtas Island','Laws of the Indies','Historian William Henry Scott exposed it.'],
+[3,'Who was the first Filipino saint, martyred in Nagasaki in 1637?','Lorenzo Ruiz','Pedro Calungsod','Paul Miki','Francisco Blanco','He was from Binondo, Manila, and was declared a saint in 1987.'],
+[3,'Which young Visayan martyr was canonized in 2012?','Pedro Calungsod','Lorenzo Ruiz','Isidoro Bakanja','Jose Maria of Manila','He died in Guam in 1672.'],
+[3,'Who served as translator for Magellan and spoke Malay?','Enrique of Malacca','Antonio Pigafetta','Duarte Barbosa','Rajah Kolambu','He may have been the first person to go around the world.'],
+[3,'Which ship of Magellan’s fleet made it back to Spain?','Victoria','Trinidad','Concepcion','San Antonio','Only 18 of its crew were on board when it returned in 1522.'],
+[3,'Who gave the name Las Islas Filipinas in the 1540s?','Ruy López de Villalobos','Miguel López de Legazpi','Ferdinand Magellan','García Jofre de Loaísa','He first used it for Leyte and Samar.'],
+[3,'Which navigator-priest found the return route from the Philippines to Mexico?','Andrés de Urdaneta','Martín de Rada','Domingo de Salazar','Diego de Herrera','His 1565 route made the galleon trade possible.'],
+[3,'Who was the first bishop of Manila?','Domingo de Salazar','Miguel de Benavides','Andrés de Urdaneta','Jorge Barlin','He defended the rights of the natives.'],
+[3,'Who founded what became the University of Santo Tomas?','Miguel de Benavides','Domingo de Salazar','Pedro Chirino','Francisco Colin','It opened in 1611.'],
+[3,'Which religious leader founded the Cofradía de San José?','Hermano Pule','Tamblot','Gregorio Aglipay','Papa Isio','His real name was Apolinario de la Cruz. He was executed in 1841.'],
+[3,'Who shares credit with Isabelo de los Reyes for founding the Philippine Independent Church?','Gregorio Aglipay','Mariano Gomes','Felix Manalo','Jorge Barlin','It was proclaimed in 1902.'],
+[3,'Whose confession is said to have exposed the Katipunan in August 1896?','Teodoro Patiño','Pio Valenzuela','Aguedo del Rosario','Restituto Javier','He told his sister, and the news reached Father Mariano Gil.'],
+[3,'Which two factions competed at the Tejeros Convention?','Magdalo and Magdiwang','Liga and Katipunan','Nacionalista and Federalista','Ilustrado and Principalia','Aguinaldo was elected president there in March 1897.'],
+[3,'Who questioned Bonifacio’s election as Director of the Interior at Tejeros?','Daniel Tirona','Mariano Noriel','Artemio Ricarte','Baldomero Aguinaldo','He said the post needed a lawyer’s diploma.'],
+[3,'In which mountains of Cavite was Bonifacio executed in 1897?','Maragondon','Banahaw','Makiling','Arayat','His brother Procopio died with him.'],
+[3,'Who drafted most of the Malolos Constitution?','Felipe Calderon','Apolinario Mabini','Pedro Paterno','Felipe Agoncillo','Agoncillo was the first Filipino diplomat.'],
+[3,'Which American soldier fired the shot that began the Philippine-American War?','William Grayson','Frederick Funston','Arthur MacArthur','Elwell Otis','It happened on the night of February 4, 1899.'],
+[3,'Which American general captured Aguinaldo by trickery in Palanan?','Frederick Funston','Jacob Smith','John Pershing','Henry Lawton','It happened in Isabela in March 1901.'],
+[3,'Which town in Samar is known for its bells, returned by the U.S. in 2018?','Balangiga','Borongan','Guiuan','Basey','American troops took them in 1901.'],
+[3,'Which general founded a “Tagalog Republic” and was hanged in 1907?','Macario Sakay','Miguel Malvar','Vicente Lukban','Artemio Ricarte','He was a Katipunan member famous for his long hair.'],
+[3,'Which U.S. law of 1916 promised independence to the Philippines?','Jones Law','Tydings-McDuffie Act','Cooper Act','Hare-Hawes-Cutting Act','The Tydings-McDuffie Act of 1934 set the date.'],
+[3,'Which chief justice was executed by the Japanese in 1942?','Jose Abad Santos','Cayetano Arellano','Ramon Avanceña','Manuel Moran','He refused to work with them.'],
+[3,'Who was the first Filipino chief justice of the Supreme Court?','Cayetano Arellano','Jose Abad Santos','Victorino Mapa','Marcelo Fernan','He was appointed in 1901.'],
+[3,'Which general refused to pledge loyalty to the U.S. and lived in Japan?','Artemio Ricarte','Miguel Malvar','Manuel Tinio','Juan Cailles','His nickname was Vibora, meaning viper.'],
+[3,'Which woman general from Iloilo fought both Spain and the U.S.?','Teresa Magbanua','Gregoria de Jesus','Nazaria Lagos','Patrocinio Gamboa','She is called the Visayan Joan of Arc.'],
+[3,'Who was the general who surrendered American and Filipino forces at Corregidor?','Jonathan Wainwright','Edward King','Douglas MacArthur','Vicente Lim','Edward King had surrendered Bataan a month earlier.']
+];
 // category sits at index 7, a landmark's photo at index 8
-Q.push(...FOOD.map(q=>[...q,'food']),...SPOT.map(q=>[...q,'spot']),...WORLD.map(([l,a,b,c,e,n,p])=>[l,'What is the name of this landmark?',a,b,c,e,n,'world',p]));
-const CATS=['Mix','MCU movies','Philippine delicacies','Philippine tourist spots','World landmarks'],catOf=q=>({food:2,spot:3,world:4})[q[7]]||1;
+Q.push(...FOOD.map(q=>[...q,'food']),...SPOT.map(q=>[...q,'spot']),...HIST.map(q=>[...q,'hist']),...WORLD.map(([l,a,b,c,e,n,p])=>[l,'What is the name of this landmark?',a,b,c,e,n,'world',p]));
+const CATS=['Mix','MCU movies','Philippine delicacies','Philippine tourist spots','World landmarks','Philippine history'],catOf=q=>({food:2,spot:3,world:4,hist:5})[q[7]]||1;
 const qid=q=>q[8]?'landmark '+q[2]:q[1];
 const photo=p=>{const[x,s]=p.split('@');return`https://thumb.wikimedia.org/wikipedia/commons/thumb/${x}/${s||960}px-${x.split('/')[2]}`};
 const MAX=5,$=i=>document.getElementById(i),pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
