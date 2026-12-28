@@ -143,7 +143,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <div id="foot"><button class="go" id="clock">GO!</button>
 <p id="note" aria-live="polite"></p>
 <button id="half">Remove 2 wrong choices</button></div></div>
-<div class="panel" id="board"><h3>Players</h3><p id="first" aria-live="polite"></p><p id="hint">Press GO to turn on the buzzers. Right adds points and rings a bell on their phone. Wrong sounds an alarm. Tap again to undo.</p><div id="ps"></div><button id="clear" class="wide">Clear the buzzers</button></div>
+<div class="panel" id="board"><h3>Players</h3><p id="first" aria-live="polite"></p><p id="hint">Press GO to turn on the buzzers. Right adds points and rings a bell on their phone. Wrong sounds an alarm. Tap again to undo.</p><div id="ps"></div><button id="clear" class="wide">Reset buzzers and wait for GO</button></div>
 <p id="late"></p>
 <button id="endgame" class="wide">End game</button>
 <div id="nav"><button id="prev">Previous</button><button id="next" class="go"></button></div>
@@ -3720,7 +3720,7 @@ function board(){
   $('next').textContent=S.i+1<S.set.length?'Move to next question':leaders().length<2?'Show final scores':c.tie?'Still tied: next tie breaker':'It’s a tie! Go to tie breaker';
   $('tie').hidden=!c.tie;$('tie').textContent=c.tie?`${c.tie.map(i=>players[i].n).join(' vs ')}. The first right answer wins.`:'';
   $('first').textContent=c.buzz.length?`${players[c.buzz[0].p].n} buzzed first!`:'';$('first').hidden=!c.buzz.length;
-  $('clear').hidden=!c.buzz.length||c.shown;
+  $('clear').hidden=!c.run||c.shown;
   // whoever buzzed first is at the top
   const rank=i=>{const z=c.buzz.findIndex(b=>b.p===i);return z<0?99+i:z};
   $('ps').replaceChildren(...players.map((p,i)=>i).filter(i=>!c.tie||c.tie.includes(i)).sort((a,b)=>rank(a)-rank(b)).map(i=>{
@@ -3841,7 +3841,7 @@ $('reset').onclick=()=>{const b=$('reset');if(b.textContent==='Tap again to rese
 $('horn').onpointerdown=horn;$('horn').onclick=e=>{if(!e.detail)horn()};
 $('clock').onclick=()=>{cur().run=true;chime();draw()};
 $('half').onclick=()=>{cur().out=mix([3,4,5]).slice(0,2);draw()};
-$('clear').onclick=()=>{const c=cur();c.buzz=[];c.t++;if(S.secs)c.left=Math.max(c.left,5);draw()};
+$('clear').onclick=()=>{const c=cur();c.buzz=[];c.t++;c.run=false;c.left=S.secs;draw();$('clock').scrollIntoView({block:'center'})}; // locked again until the next GO
 $('prev').onclick=()=>go(-1);
 $('next').onclick=()=>{cur().shown=true;if(S.i+1<S.set.length)return go(1);const t=leaders();t.length>1?tieBreak(t):finish()};
 let endT;
