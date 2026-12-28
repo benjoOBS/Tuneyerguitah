@@ -49,7 +49,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <section id="start">
 <div class="wrap">
 <h1>Family buzzer quiz</h1>
-<p class="lead">You read the questions, and up to 5 players buzz in on their phones. Pick movies, Filipino food, local travel, Philippine history or world landmarks.</p>
+<p class="lead">You read the questions, and up to 5 players buzz in on their phones. Pick movies, Filipino food, local travel, Philippine history, world landmarks or trick questions.</p>
 <div class="panel" id="pickrole">
 <button class="go" id="behost">Host a game</button>
 <button class="go alt" id="bejoin">Join with this phone</button></div>
@@ -71,6 +71,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <label><input type="radio" name="c" value="3"><span>Philippine tourist spots</span></label>
 <label><input type="radio" name="c" value="4"><span>World landmarks (photos)</span></label>
 <label><input type="radio" name="c" value="5"><span>Philippine history</span></label>
+<label><input type="radio" name="c" value="6"><span>Simple trick questions</span></label>
 <label><input type="radio" name="c" value="0"><span>Mix of everything</span></label></div></fieldset>
 <fieldset><legend>Difficulty</legend><div class="opts">
 <label><input type="radio" name="lv" value="0" checked><span>Mixed</span></label>
@@ -3283,9 +3284,88 @@ const HIST=[
 [3,'Which woman general from Iloilo fought both Spain and the U.S.?','Teresa Magbanua','Gregoria de Jesus','Nazaria Lagos','Patrocinio Gamboa','She is called the Visayan Joan of Arc.'],
 [3,'Who was the general who surrendered American and Filipino forces at Corregidor?','Jonathan Wainwright','Edward King','Douglas MacArthur','Vicente Lim','Edward King had surrendered Bataan a month earlier.']
 ];
+const TRICK=[
+[1,'What color is the white horse of Napoleon?','White','Black','Brown','Gray','The answer is in the question.'],
+[1,'Which is heavier: a kilo of cotton or a kilo of nails?','They weigh the same','The kilo of nails','The kilo of cotton','It depends on the bag','A kilo is a kilo.'],
+[1,'How many months have 28 days?','All 12','Only 1','Only 2','Only 6','Every month has at least 28 days.'],
+[1,'A rooster lays an egg on top of a roof. Which side does it roll down?','Neither side','The left side','The right side','The steeper side','Roosters do not lay eggs.'],
+[1,'You have 5 apples and you take away 3. How many apples do you have?','3','2','5','8','You took 3, so you have those 3.'],
+[1,'What gets wetter the more it dries?','A towel','A sponge cake','The sun','A raincoat','It dries you and gets wet.'],
+[1,'What has hands but cannot clap?','A clock','A monkey','A glove box','A baby','It has an hour hand and a minute hand.'],
+[1,'What has a neck but no head?','A bottle','A giraffe','A snake','A turtle','A shirt has one too.'],
+[1,'What goes up but never comes down?','Your age','A balloon','A kite','An elevator','You only get older.'],
+[1,'You are in a race and pass the person in 2nd place. What place are you in now?','2nd','1st','3rd','Last','You take the place of the person you passed.'],
+[1,'What has keys but cannot open a door?','A piano','A janitor','A car owner','A locksmith','It has 88 of them.'],
+[1,'How many letters are in “the alphabet”?','11','26','28','8','T-h-e has 3 and a-l-p-h-a-b-e-t has 8.'],
+[1,'What has teeth but cannot bite?','A comb','A shark','A puppy','A baby','A zipper has teeth too.'],
+[1,'What is full of holes but still holds water?','A sponge','A net','A bucket','A strainer','It soaks the water up.'],
+[1,'An electric train is going north. The wind blows south. Which way does the smoke go?','There is no smoke','North','South','Straight up','Electric trains do not make smoke.'],
+[1,'What can you catch but not throw?','A cold','A ball','A frisbee','A fish','You can also catch a bus.'],
+[1,'What comes down but never goes up?','Rain','A plane','A bird','An elevator','It falls as drops and rises only as vapor.'],
+[1,'There are 10 fish in a tank and 2 of them drown. How many are left?','10','8','2','0','Fish do not drown.'],
+[1,'What has one eye but cannot see?','A needle','A pirate','A cyclops','A camera shop','The thread goes through its eye.'],
+[1,'What kind of room has no doors or windows?','A mushroom','A bathroom','A classroom','A bedroom','It is a play on the word “room.”'],
+[1,'What has four legs but cannot walk?','A table','A dog','A cat','A carabao','Chairs cannot walk either.'],
+[1,'Which word is always spelled wrong in the dictionary?','Wrong','Right','Hard','Mistake','It is spelled w-r-o-n-g.'],
+[1,'How many times can you subtract 5 from 25?','Once','5 times','4 times','25 times','After the first time, you are subtracting from 20.'],
+[1,'Mary’s father has five daughters: Nana, Nene, Nini, Nono and who else?','Mary','Nunu','Nina','Nona','The question starts with her name.'],
+[1,'What belongs to you, but other people use it more than you do?','Your name','Your phone','Your money','Your shoes','People call you by it all the time.'],
+[1,'What can travel around the world while staying in one corner?','A stamp','A pilot','A ship','A globe','It stays in the corner of the envelope.'],
+[1,'What must you break before you can use it?','An egg','A plate','A window','A pencil','You cannot cook it while it is whole and closed.'],
+[1,'If a plane crashes exactly on the border of two countries, where do you bury the survivors?','You do not bury survivors','In the first country','In the second country','On the border','Survivors are alive.'],
+[2,'Three fathers with 2 sons each went hunting. They were all one family. How many went hunting?','7','9','6','8','A grandfather, his 2 sons, and each son’s 2 sons: 1 + 2 + 4.'],
+[2,'Two fathers and two sons each ate one egg. Only 3 eggs were eaten. How?','They were a grandfather, a father and a son','One egg was shared','One father did not eat','One egg was very big','The man in the middle is both a father and a son.'],
+[2,'A farmer has 17 sheep. All but 9 run away. How many are left?','9','8','17','0','“All but 9” means 9 stayed.'],
+[2,'A family has 5 sons, and each son has one sister. How many children are there?','6','10','5','11','They all share the same sister.'],
+[2,'You have one match. In a dark room are a candle, a lamp and a stove. What do you light first?','The match','The candle','The lamp','The stove','Nothing else can be lit without it.'],
+[2,'Some months have 30 days and some have 31. How many have 30 days?','11','4','7','12','Only February does not reach 30.'],
+[2,'How many animals of each kind did Moses take into the ark?','None','Two','Seven','One','It was Noah who built the ark.'],
+[2,'A doctor gives you 3 pills, one every half hour. How long until you have taken them all?','One hour','One and a half hours','Two hours','Three hours','You take the first one right away.'],
+[2,'It takes 5 machines 5 minutes to make 5 toys. How long do 100 machines take to make 100 toys?','5 minutes','100 minutes','20 minutes','1 minute','Each machine makes one toy in 5 minutes.'],
+[2,'Divide 30 by half and add 10. What do you get?','70','25','40','50','Dividing by one half is the same as doubling: 60 + 10.'],
+[2,'A bus starts empty. 8 get on, 3 get off and 5 get on. How many are on the bus, with the driver?','11','10','13','16','8 − 3 + 5 is 10, plus the driver.'],
+[2,'A brick wall takes 10 men 10 hours to build. How long do 5 men need to build that finished wall?','No time, it is already built','20 hours','5 hours','10 hours','The wall is already finished.'],
+[2,'A snail climbs a 10-meter well. It goes up 3 meters each day and slips 2 each night. On which day does it get out?','Day 8','Day 10','Day 7','Day 9','After 7 nights it is at 7 meters, then it climbs the last 3.'],
+[2,'How many birthdays does the average person have?','One','About 73','About 100','About 50','You are born only once. The rest are anniversaries.'],
+[2,'If yesterday was the day before Monday, what day is tomorrow?','Tuesday','Monday','Wednesday','Sunday','Yesterday was Sunday, so today is Monday.'],
+[2,'A cowboy rides into town on Friday, stays 3 days and leaves on Friday. How?','His horse is named Friday','He counted wrong','He time traveled','He slept for a week','Friday is the name of the horse.'],
+[2,'What appears once in a minute, twice in a moment, but never in a thousand years?','The letter M','A second','A blink','An echo','Look at the spelling, not the time.'],
+[2,'What English word gets shorter when you add two letters to it?','Short','Long','Small','Tiny','Short + er makes “shorter.”'],
+[2,'What five-letter word sounds the same if you remove its last four letters?','Queue','Quiet','Queen','Quack','It is read as the letter Q.'],
+[2,'What is at the end of a rainbow?','The letter W','A pot of gold','A cloud','Nothing but rain','R-a-i-n-b-o-w ends with W.'],
+[2,'A man was out in the rain with no umbrella or hat, but not one hair got wet. Why?','He was bald','He ran very fast','The rain was fake','He was under a tree','No hair, no wet hair.'],
+[2,'You drive a bus with 20 passengers. 5 get off and 3 get on. How old is the driver?','Your own age','18','23','No one can know','The first word is “you.” You are the driver.'],
+[2,'What can you hold in your right hand but never in your left hand?','Your left hand','A spoon','A ball','Your nose','The same is true the other way around.'],
+[2,'What gets bigger the more you take away from it?','A hole','A cake','A bag','A pile','Try it with a shovel.'],
+[2,'A red house is made of red bricks. A blue house is made of blue bricks. What is a greenhouse made of?','Glass','Green bricks','Wood','Leaves','A greenhouse is where plants grow.'],
+[2,'In a one-story pink house, everything is pink. What color are the stairs?','There are no stairs','Pink','White','Brown','A one-story house does not need any.'],
+[2,'How many 9s are there from 1 to 100?','20','10','11','19','Ten in the ones place and ten in the tens place, with two in 99.'],
+[2,'What was the highest mountain in the world before Mount Everest was discovered?','Mount Everest','K2','Mount Fuji','Mount Apo','It was already the highest. People just did not know yet.'],
+[2,'If you write all the numbers in words, which is the first that has the letter A?','One thousand','One hundred','Eighty','One million','That is if you do not say “and.”'],
+[3,'A bat and a ball cost 110 pesos. The bat costs 100 pesos more than the ball. How much is the ball?','5 pesos','10 pesos','15 pesos','1 peso','The bat is 105, which is exactly 100 more.'],
+[3,'Water lilies double in size every day. They cover a lake on day 48. When was half the lake covered?','Day 47','Day 24','Day 12','Day 46','One day before, it was half as big.'],
+[3,'A man points to a photo and says, “I have no brothers or sisters, but that man’s father is my father’s son.” Who is in the photo?','His son','Himself','His father','His uncle','“My father’s son” is the speaker, so he is the father.'],
+[3,'You have 10 socks: 5 black and 5 white. In the dark, how many must you take to be sure of one matching pair?','3','2','6','5','With 3 socks, two must be the same color.'],
+[3,'A clock takes 5 seconds to strike 6 times. How long does it take to strike 12 times?','11 seconds','10 seconds','12 seconds','15 seconds','Count the gaps: 5 gaps, then 11 gaps, one second each.'],
+[3,'Cutting a log into 3 pieces takes 10 minutes. How long does it take to cut one into 6 pieces?','25 minutes','20 minutes','30 minutes','15 minutes','3 pieces need 2 cuts. 6 pieces need 5 cuts, 5 minutes each.'],
+[3,'A brick weighs 1 kilo plus half a brick. How much does the brick weigh?','2 kilos','1.5 kilos','1 kilo','3 kilos','The other half must be the 1 kilo.'],
+[3,'Six people all shake hands with each other once. How many handshakes are there?','15','36','30','12','5 + 4 + 3 + 2 + 1.'],
+[3,'You are twice as old as your brother, who is 6. When you are 40, how old will he be?','34','20','46','12','You are always 6 years older.'],
+[3,'Which weighs more: a liter of ice or a liter of water?','A liter of water','A liter of ice','They are the same','It depends on the color','Ice takes up more space, which is why it floats.'],
+[3,'Two coins add up to 11 pesos. One of them is not a 1-peso coin. What are they?','A 10-peso and a 1-peso coin','A 5-peso and a 6-peso coin','Two 5-peso coins','It is not possible','One is not a 1-peso coin, but the other one is.'],
+[3,'A girl has as many brothers as sisters, but each brother has twice as many sisters as brothers. How many children are there?','7','5','6','9','4 girls and 3 boys.'],
+[3,'You drive to a place at 60 kph and return at 30 kph. What is your average speed?','40 kph','45 kph','50 kph','35 kph','You spend twice as long on the slow trip.'],
+[3,'A 100-peso shirt goes up by 10%, then goes down by 10%. What is the price now?','99 pesos','100 pesos','101 pesos','90 pesos','It becomes 110, and 10% of 110 is 11.'],
+[3,'How many squares are on a chessboard, counting all sizes?','204','64','65','128','There are also 2x2, 3x3 and bigger squares.'],
+[3,'A woman has 7 daughters, and each daughter has a brother. She has no other children. How many children does she have?','8','14','7','15','All the daughters share one brother.'],
+[3,'Two trains 100 km apart move toward each other at 50 kph each. How far does each one travel before they meet?','50 km','100 km','25 km','75 km','They meet in the middle after one hour.'],
+[3,'If 3 cats catch 3 mice in 3 minutes, how many cats catch 100 mice in 100 minutes?','3','100','33','50','The 3 cats catch one mouse per minute.'],
+[3,'A man who runs a shop is 175 cm tall and wears size 9 shoes. He is a butcher. What does he weigh?','Meat','80 kilos','70 kilos','No one can know','Weighing meat is a butcher’s job.'],
+[3,'Before noon, how many times do the clock’s hands overlap, starting just after midnight?','10','11','12','24','They meet about every 65 minutes. The 11th time is exactly noon.']
+];
 // category sits at index 7, a landmark's photo at index 8
-Q.push(...FOOD.map(q=>[...q,'food']),...SPOT.map(q=>[...q,'spot']),...HIST.map(q=>[...q,'hist']),...WORLD.map(([l,a,b,c,e,n,p])=>[l,'What is the name of this landmark?',a,b,c,e,n,'world',p]));
-const CATS=['Mix','MCU movies','Philippine delicacies','Philippine tourist spots','World landmarks','Philippine history'],catOf=q=>({food:2,spot:3,world:4,hist:5})[q[7]]||1;
+Q.push(...FOOD.map(q=>[...q,'food']),...SPOT.map(q=>[...q,'spot']),...HIST.map(q=>[...q,'hist']),...TRICK.map(q=>[...q,'trick']),...WORLD.map(([l,a,b,c,e,n,p])=>[l,'What is the name of this landmark?',a,b,c,e,n,'world',p]));
+const CATS=['Mix','MCU movies','Philippine delicacies','Philippine tourist spots','World landmarks','Philippine history','Simple trick questions'],catOf=q=>({food:2,spot:3,world:4,hist:5,trick:6})[q[7]]||1;
 const qid=q=>q[8]?'landmark '+q[2]:q[1];
 const photo=p=>{const[x,s]=p.split('@');return`https://thumb.wikimedia.org/wikipedia/commons/thumb/${x}/${s||960}px-${x.split('/')[2]}`};
 const MAX=5,$=i=>document.getElementById(i),pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
