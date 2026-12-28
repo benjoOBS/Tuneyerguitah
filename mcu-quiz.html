@@ -26,7 +26,7 @@ button:focus-visible,input:focus-visible+span{outline:4px solid var(--blue);outl
 #start .lead{font-weight:700;max-width:34em;margin-bottom:20px}
 fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;margin-bottom:6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-#cats label{flex:1 1 40%}#cats span{text-align:center;line-height:1.2}
+#cats label{flex:1 1 40%}#cats .fav{flex-basis:100%}#cats .fav span{min-height:58px;font-size:19px}#cats span{text-align:center;line-height:1.2}
 .opts label{flex:1 1 90px;position:relative}
 .opts input{position:absolute;opacity:0;inset:0}
 .opts span{display:grid;place-items:center;min-height:46px;border:3px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;padding:4px 8px}
@@ -49,7 +49,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <section id="start">
 <div class="wrap">
 <h1>Family buzzer quiz</h1>
-<p class="lead">You read the questions, and up to 5 players buzz in on their phones. Pick movies, Filipino food, local travel, Philippine history, world landmarks or trick questions.</p>
+<p class="lead">You read the questions, and up to 5 players buzz in on their phones. Not sure what to play? Start with the Party mix.</p>
 <div class="panel" id="pickrole">
 <button class="go" id="behost">Host a game</button>
 <button class="go alt" id="bejoin">Join with this phone</button></div>
@@ -66,12 +66,17 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <form id="add"><input id="name" type="text" maxlength="60" autocomplete="off" placeholder="Add a name"><button>Add</button></form>
 <div id="who"></div><p id="msg" aria-live="polite"></p></fieldset>
 <fieldset><legend>Category</legend><div class="opts" id="cats">
-<label><input type="radio" name="c" value="1" checked><span>MCU movies</span></label>
+<label class="fav"><input type="radio" name="c" value="11" checked><span>Party mix (crowd favorites)</span></label>
+<label><input type="radio" name="c" value="1"><span>MCU movies</span></label>
 <label><input type="radio" name="c" value="2"><span>Philippine delicacies</span></label>
 <label><input type="radio" name="c" value="3"><span>Philippine tourist spots</span></label>
 <label><input type="radio" name="c" value="4"><span>World landmarks (photos)</span></label>
 <label><input type="radio" name="c" value="5"><span>Philippine history</span></label>
 <label><input type="radio" name="c" value="6"><span>Simple trick questions</span></label>
+<label><input type="radio" name="c" value="7"><span>Guess the Filipino dish (photos)</span></label>
+<label><input type="radio" name="c" value="8"><span>Guess the Philippine spot (photos)</span></label>
+<label><input type="radio" name="c" value="9"><span>Guess the flag (photos)</span></label>
+<label><input type="radio" name="c" value="10"><span>Bugtong (Pinoy riddles)</span></label>
 <label><input type="radio" name="c" value="0"><span>Mix of everything</span></label></div></fieldset>
 <fieldset><legend>Difficulty</legend><div class="opts">
 <label><input type="radio" name="lv" value="0" checked><span>Mixed</span></label>
@@ -119,7 +124,11 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 #ans .out{visibility:hidden}
 #foot{margin-top:16px}
 #note{margin-bottom:14px}#note b,#board h3{display:block;margin:0;font:400 30px/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em}
-#nav{display:flex;gap:10px;position:sticky;bottom:0;margin:14px -16px -22px;padding:10px 16px 14px;background:var(--sun);border-top:4px solid var(--ink);z-index:2}#nav #prev{flex:none}#endgame{min-height:56px;font-size:19px;margin-top:22px}#nav .dimmed{background:#fff;color:var(--ink)}#nav #next{flex:1;font-size:24px}figure.pic{margin:0 0 16px}.pic img{display:block;width:100%;height:min(38vh,340px);object-fit:contain;background:var(--ink);border:3px solid var(--ink);color:#fff}
+#nav{display:flex;gap:10px;position:sticky;bottom:0;margin:14px -16px -22px;padding:10px 16px 14px;background:var(--sun);border-top:4px solid var(--ink);z-index:2}#nav #prev{flex:none}#endgame{min-height:56px;font-size:19px;margin-top:22px}#nav .dimmed{background:#fff;color:var(--ink)}#nav #next{flex:1;font-size:24px}.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:0 0 16px}.tiles>span{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.tiles button,.tiles b{font:400 26px/1 Bangers,Impact,sans-serif;display:grid;place-items:center;width:36px;height:44px;min-height:44px;padding:0;border:3px solid var(--ink);background:#fff;color:#8a8178}
+.tiles b{color:var(--ink);width:30px;height:38px;min-height:38px;font-size:24px}.tiles .on{background:var(--blue);color:#fff}.tiles .pt{border:0;background:none;width:auto}#hint2 p{font-weight:700;margin-bottom:10px}
+figure.pic{margin:0 0 16px}.pic img{display:block;width:100%;height:min(38vh,340px);object-fit:contain;background:var(--ink);border:3px solid var(--ink);color:#fff}
+.pic.flag img{background:#bdb4a6}
 .pic figcaption{font-size:13px;text-align:right;margin-top:3px}.pic a{color:var(--blue)}#hpic img{height:min(27vh,240px)}
 #phone.look #buzz{width:min(40vw,150px);font-size:34px}
 #tie{font:400 28px/1.15 Bangers,Impact,sans-serif;letter-spacing:.03em;color:#fff;background:var(--red);margin:-20px -20px 16px;padding:12px 20px;overflow-wrap:anywhere}
@@ -139,7 +148,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <div id="top"><span id="count"></span><span id="worth"></span></div>
 <div id="dots" aria-hidden="true"></div>
 <div id="bar"><div id="fill"></div></div>
-<div class="panel"><p id="tie" hidden></p><figure class="pic" id="hpic" hidden><img alt=""><figcaption><a target="_blank" rel="noopener">Photo: Wikimedia Commons</a></figcaption></figure><h2 id="q" tabindex="-1"></h2><ol id="ans"></ol>
+<div class="panel"><p id="tie" hidden></p><figure class="pic" id="hpic" hidden><img alt=""><figcaption><a target="_blank" rel="noopener">Photo: Wikimedia Commons</a></figcaption></figure><h2 id="q" tabindex="-1"></h2><ol id="ans"></ol><div id="hint2" hidden><p>Tap a letter to show it on their phones.</p><div class="tiles" id="ht"></div></div>
 <div id="foot"><button class="go" id="clock">GO!</button>
 <p id="note" aria-live="polite"></p>
 <button id="half">Remove 2 wrong choices</button></div></div>
@@ -160,6 +169,8 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 @keyframes hit{25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-5px)}}
 #buzz{display:block;width:min(52vw,210px);aspect-ratio:1;margin:0 auto 24px;border-radius:50%;border:5px solid var(--ink);background:radial-gradient(circle at 50% 28%,#ff6a55,var(--red) 58%);color:#fff;font:400 44px/1 Bangers,Impact,sans-serif;letter-spacing:.04em;box-shadow:0 14px 0 #8c120b,0 14px 0 5px var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #buzz:active:not(:disabled){transform:translateY(9px);box-shadow:0 5px 0 #8c120b,0 5px 0 5px var(--ink)}
+#phone[data-v=scold] #stat{background:#ff8a00}#phone[data-v=scold] .panel{animation:hit .5s}
+#buzz.wait,#buzz.wait:active{background:#8d857c;box-shadow:0 14px 0 #58514a,0 14px 0 5px var(--ink);transform:none;touch-action:none}
 #buzz:disabled{background:#8d857c;box-shadow:0 14px 0 #58514a,0 14px 0 5px var(--ink);cursor:default}
 #buzz.in{background:var(--blue);box-shadow:0 14px 0 #0a3570,0 14px 0 5px var(--ink)}
 #sh{font:400 28px/1 Bangers,Impact,sans-serif;letter-spacing:.03em;margin:40px 0 8px}#buzz[hidden]+#sh{margin-top:6px}
@@ -169,7 +180,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 </style>
 <section id="phone" class="wrap" hidden>
 <div id="pbar"><span id="pname"></span><b id="pscore"></b></div>
-<div class="panel"><p id="stat" aria-live="assertive"></p><figure class="pic" id="ppic" hidden><img alt="Photo of a landmark"><figcaption>Photo: Wikimedia Commons</figcaption></figure><button id="buzz">Buzz!</button><h3 id="sh">Scores</h3><ol id="sc"></ol></div>
+<div class="panel"><p id="stat" aria-live="assertive"></p><figure class="pic" id="ppic" hidden><img alt="Photo to guess"><figcaption>Photo: Wikimedia Commons</figcaption></figure><div class="tiles" id="pt" hidden></div><button id="buzz">Buzz!</button><h3 id="sh">Scores</h3><ol id="sc"></ol></div>
 <button id="leave" class="wide">Leave the game</button>
 </section>
 
@@ -187,7 +198,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <section id="end" class="wrap" hidden>
 <div class="panel"><h2 id="rank" tabindex="-1"></h2><ol id="final"></ol>
 <button class="go alt" id="home">Main page: pick another category</button><button class="go" id="again">Play again, same settings</button><button id="back">Back to the last question</button>
-<ul id="rev"></ul><p id="fan">Unofficial fan quiz. Not affiliated with Marvel or Disney. Landmark photos come from Wikimedia Commons: <a href="https://benjoobs.github.io/Tuneyerguitah/quiz-photos.html" target="_blank" rel="noopener">see authors and licenses</a>.</p></div>
+<ul id="rev"></ul><p id="fan">Unofficial fan quiz. Not affiliated with Marvel or Disney. Photos come from Wikimedia Commons: <a href="https://benjoobs.github.io/Tuneyerguitah/quiz-photos.html" target="_blank" rel="noopener">see authors and licenses</a>.</p></div>
 </section>
 <style>#horn{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;z-index:10;width:min(78vw,340px);min-height:76px;background:var(--blue);color:#fff;font:400 38px/1 Bangers,Impact,sans-serif;letter-spacing:.05em;border-width:4px;box-shadow:0 8px 0 var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #horn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}</style>
@@ -3321,11 +3332,8 @@ const TRICK=[
 [2,'Some months have 30 days and some have 31. How many have 30 days?','11','4','7','12','Only February does not reach 30.'],
 [2,'How many animals of each kind did Moses take into the ark?','None','Two','Seven','One','It was Noah who built the ark.'],
 [2,'A doctor gives you 3 pills, one every half hour. How long until you have taken them all?','One hour','One and a half hours','Two hours','Three hours','You take the first one right away.'],
-[2,'It takes 5 machines 5 minutes to make 5 toys. How long do 100 machines take to make 100 toys?','5 minutes','100 minutes','20 minutes','1 minute','Each machine makes one toy in 5 minutes.'],
-[2,'Divide 30 by half and add 10. What do you get?','70','25','40','50','Dividing by one half is the same as doubling: 60 + 10.'],
 [2,'A bus starts empty. 8 get on, 3 get off and 5 get on. How many are on the bus, with the driver?','11','10','13','16','8 − 3 + 5 is 10, plus the driver.'],
 [2,'A brick wall takes 10 men 10 hours to build. How long do 5 men need to build that finished wall?','No time, it is already built','20 hours','5 hours','10 hours','The wall is already finished.'],
-[2,'A snail climbs a 10-meter well. It goes up 3 meters each day and slips 2 each night. On which day does it get out?','Day 8','Day 10','Day 7','Day 9','After 7 nights it is at 7 meters, then it climbs the last 3.'],
 [2,'How many birthdays does the average person have?','One','About 73','About 100','About 50','You are born only once. The rest are anniversaries.'],
 [2,'If yesterday was the day before Monday, what day is tomorrow?','Tuesday','Monday','Wednesday','Sunday','Yesterday was Sunday, so today is Monday.'],
 [2,'A cowboy rides into town on Friday, stays 3 days and leaves on Friday. How?','His horse is named Friday','He counted wrong','He time traveled','He slept for a week','Friday is the name of the horse.'],
@@ -3339,29 +3347,12 @@ const TRICK=[
 [2,'What gets bigger the more you take away from it?','A hole','A cake','A bag','A pile','Try it with a shovel.'],
 [2,'A red house is made of red bricks. A blue house is made of blue bricks. What is a greenhouse made of?','Glass','Green bricks','Wood','Leaves','A greenhouse is where plants grow.'],
 [2,'In a one-story pink house, everything is pink. What color are the stairs?','There are no stairs','Pink','White','Brown','A one-story house does not need any.'],
-[2,'How many 9s are there from 1 to 100?','20','10','11','19','Ten in the ones place and ten in the tens place, with two in 99.'],
 [2,'What was the highest mountain in the world before Mount Everest was discovered?','Mount Everest','K2','Mount Fuji','Mount Apo','It was already the highest. People just did not know yet.'],
 [2,'If you write all the numbers in words, which is the first that has the letter A?','One thousand','One hundred','Eighty','One million','That is if you do not say “and.”'],
-[3,'A bat and a ball cost 110 pesos. The bat costs 100 pesos more than the ball. How much is the ball?','5 pesos','10 pesos','15 pesos','1 peso','The bat is 105, which is exactly 100 more.'],
-[3,'Water lilies double in size every day. They cover a lake on day 48. When was half the lake covered?','Day 47','Day 24','Day 12','Day 46','One day before, it was half as big.'],
 [3,'A man points to a photo and says, “I have no brothers or sisters, but that man’s father is my father’s son.” Who is in the photo?','His son','Himself','His father','His uncle','“My father’s son” is the speaker, so he is the father.'],
-[3,'You have 10 socks: 5 black and 5 white. In the dark, how many must you take to be sure of one matching pair?','3','2','6','5','With 3 socks, two must be the same color.'],
-[3,'A clock takes 5 seconds to strike 6 times. How long does it take to strike 12 times?','11 seconds','10 seconds','12 seconds','15 seconds','Count the gaps: 5 gaps, then 11 gaps, one second each.'],
-[3,'Cutting a log into 3 pieces takes 10 minutes. How long does it take to cut one into 6 pieces?','25 minutes','20 minutes','30 minutes','15 minutes','3 pieces need 2 cuts. 6 pieces need 5 cuts, 5 minutes each.'],
-[3,'A brick weighs 1 kilo plus half a brick. How much does the brick weigh?','2 kilos','1.5 kilos','1 kilo','3 kilos','The other half must be the 1 kilo.'],
-[3,'Six people all shake hands with each other once. How many handshakes are there?','15','36','30','12','5 + 4 + 3 + 2 + 1.'],
-[3,'You are twice as old as your brother, who is 6. When you are 40, how old will he be?','34','20','46','12','You are always 6 years older.'],
-[3,'Which weighs more: a liter of ice or a liter of water?','A liter of water','A liter of ice','They are the same','It depends on the color','Ice takes up more space, which is why it floats.'],
 [3,'Two coins add up to 11 pesos. One of them is not a 1-peso coin. What are they?','A 10-peso and a 1-peso coin','A 5-peso and a 6-peso coin','Two 5-peso coins','It is not possible','One is not a 1-peso coin, but the other one is.'],
-[3,'A girl has as many brothers as sisters, but each brother has twice as many sisters as brothers. How many children are there?','7','5','6','9','4 girls and 3 boys.'],
-[3,'You drive to a place at 60 kph and return at 30 kph. What is your average speed?','40 kph','45 kph','50 kph','35 kph','You spend twice as long on the slow trip.'],
-[3,'A 100-peso shirt goes up by 10%, then goes down by 10%. What is the price now?','99 pesos','100 pesos','101 pesos','90 pesos','It becomes 110, and 10% of 110 is 11.'],
-[3,'How many squares are on a chessboard, counting all sizes?','204','64','65','128','There are also 2x2, 3x3 and bigger squares.'],
 [3,'A woman has 7 daughters, and each daughter has a brother. She has no other children. How many children does she have?','8','14','7','15','All the daughters share one brother.'],
-[3,'Two trains 100 km apart move toward each other at 50 kph each. How far does each one travel before they meet?','50 km','100 km','25 km','75 km','They meet in the middle after one hour.'],
-[3,'If 3 cats catch 3 mice in 3 minutes, how many cats catch 100 mice in 100 minutes?','3','100','33','50','The 3 cats catch one mouse per minute.'],
-[3,'A man who runs a shop is 175 cm tall and wears size 9 shoes. He is a butcher. What does he weigh?','Meat','80 kilos','70 kilos','No one can know','Weighing meat is a butcher’s job.'],
-[3,'Before noon, how many times do the clock’s hands overlap, starting just after midnight?','10','11','12','24','They meet about every 65 minutes. The 11th time is exactly noon.']
+[3,'A man who runs a shop is 175 cm tall and wears size 9 shoes. He is a butcher. What does he weigh?','Meat','80 kilos','70 kilos','No one can know','Weighing meat is a butcher’s job.']
 ];
 TRICK.push(
 [1,'What has a face but no eyes, nose or mouth?','A clock','A doll','A monkey','A statue','It tells you the time.'],
@@ -3397,14 +3388,8 @@ TRICK.push(
 [2,'What comes next: M, T, W, T, F, S, …?','S','M','T','E','They are the days of the week.'],
 [3,'What comes next: O, T, T, F, F, S, S, …?','E','N','T','S','One, two, three and so on. Next is eight.'],
 [3,'What comes next: J, F, M, A, M, J, J, …?','A','S','J','O','They are the months. Next is August.'],
-[3,'A father is 40 and his son is 10. In how many years will he be exactly twice his son’s age?','20','10','15','30','They will be 60 and 30.'],
-[3,'Bugs in a jar double in number every minute. The jar is full at noon. When was it half full?','11:59','11:30','11:00','6:00','One minute earlier.'],
-[3,'There are 5 people in a room. Each one hugs every other person once. How many hugs are there?','10','20','25','5','4 + 3 + 2 + 1.'],
-[3,'You have a 3-liter and a 5-liter jug. Fill the 5, pour into the 3 until it is full. How much stays in the 5?','2 liters','3 liters','1 liter','4 liters','5 minus 3.'],
-[3,'In a knockout tournament with 16 teams, how many games are played to find the champion?','15','16','8','31','Every game removes one team, and 15 must go.'],
 [3,'A lazy clock is right only twice a day. What is wrong with it?','It has stopped','It is fast by one hour','It is slow by one hour','It runs backward','A stopped clock is right two times a day.'],
-[3,'Add 1,000 to 40, then 1,000, 30, 1,000, 20, 1,000 and 10. What is the total?','4,100','5,000','4,900','5,100','Many people say 5,000. Add slowly.'],
-[3,'You flip a fair coin and get heads 5 times in a row. What is the chance of heads next?','1 out of 2','1 out of 6','Almost zero','Almost certain','The coin does not remember.']
+[3,'Add 1,000 to 40, then 1,000, 30, 1,000, 20, 1,000 and 10. What is the total?','4,100','5,000','4,900','5,100','Many people say 5,000. Add slowly.']
 );
 FOOD.push(
 [1,'What meat is used in tinola?','Chicken','Beef','Pork','Fish','It is a ginger soup with green papaya or sayote.'],
@@ -3556,11 +3541,250 @@ WORLD.push(
 [3,'Westminster Abbey','Notre-Dame de Paris','York Minster','St. Paul’s Cathedral','It is in London, where British kings and queens are crowned.','4/47/Westminster_Abbey,_Westminster.jpg'],
 [3,'Sugarloaf Mountain','Table Mountain','Uluru','Rock of Gibraltar','It is in Rio de Janeiro, Brazil, with a famous cable car.','8/8d/P%C3%A3o_de_A%C3%A7ucar_-_Sugarloaf_Mountain_-_Zuckerhut_-_2022.jpg']
 );
+// photo categories: level, answer, three wrong, note, Commons file
+const DISH=[
+[1,'Adobo','Kaldereta','Menudo','Bistek','Vinegar and soy sauce make it last long.','c/c9/Adobo_DSCF4391.jpg'],
+[1,'Balut','Salted egg','Kwek-kwek','Penoy','Sip the soup first, then eat with salt or vinegar.','a/a5/The_Balut.jpg'],
+[1,'Halo-halo','Mais con yelo','Saba con yelo','Buko salad','Mix it before you eat it.','7/79/Halo-Halo.jpg'],
+[1,'Sinigang','Tinola','Nilaga','Bulalo','The sourer, the better.','c/c3/The_Best_Sinigang_Cuisine.jpg'],
+[1,'Kare-kare','Kaldereta','Curry','Menudo','Do not forget the bagoong.','a/ac/Mac_MG_5939.jpg'],
+[1,'Sisig','Bopis','Adobo','Dinakdakan','Best on a sizzling plate.','d/d7/Authentic_Kapampangan_Sisig.jpg'],
+[1,'Taho','Leche flan','Lugaw','Sago at gulaman','“Tahooo!” is the best alarm clock.','7/7d/Taho2.jpg'],
+[1,'Pandesal','Monay','Ensaymada','Pan de coco','Best hot, straight from the paper bag.','4/48/Pinoy_Pandesal.jpg'],
+[1,'Bibingka','Puto','Leche flan','Pancake','It smells like Simbang Gabi.','d/db/02545jfPlaza_Publika_de_Baliuag_Bulacanfvf_03.jpg'],
+[1,'Turon','Lumpiang Shanghai','Banana cue','Maruya','Banana and sugar in a crispy wrapper.','2/28/Turon_na_Saging.jpg'],
+[1,'Banana cue','Turon','Maruya','Camote cue','Saba bananas on a stick.','5/5b/1130Banana_cue_Street_vendors_02.jpg'],
+[1,'Lumpiang Shanghai','Turon','Lumpiang sariwa','Embutido','The first food to run out at every party.','9/95/Lumpiang_Shanghai_%28Philippines%29.jpg'],
+[1,'Champorado','Dinuguan','Ube halaya','Biko','Try it with tuyo.','0/03/Champorado_with_tuyo_and_milk_%28cropped_top_view%29.jpg'],
+[1,'Leche flan','Maja blanca','Kutsinta','Puto flan','One slice is never enough.','5/58/Cremecaramel.jpg'],
+[1,'Pancit','Spaghetti','Sotanghon soup','Palabok','For long life.','e/ef/Pancit_Ilonggo_Style_-_12110747826.jpg'],
+[1,'Kwek-kwek or tokneneng','Fish balls','Kikiam','Takoyaki','Kwek-kwek uses quail eggs. Tokneneng uses bigger eggs.','5/5c/05223jfPhilippine_cuisine_dishes_Bulacafvf_10.jpg'],
+[1,'Crispy pata','Lechon kawali','Lechon','Bagnet','Doctor says no, heart says yes.','2/2a/Crispy_Pata_Pork.jpg'],
+[1,'Buko pie','Egg pie','Apple pie','Cassava cake','A favorite pasalubong from Laguna.','0/0f/Buko-pie.jpg'],
+[2,'Dinuguan','Champorado','Adobo sa gata','Squid adobo','Also called chocolate meat.','5/52/Dinuguan_and_Puto.jpg'],
+[2,'Chicken inasal','Fried chicken','Chicken adobo','Lechon manok','From Bacolod. Unli rice, please.','9/92/Olympus_EP3_-_Mang_Inasal_Roasted_Chicken_%2814456257212%29.jpg'],
+[2,'Bulalo','Nilagang baboy','Tinola','Sinampalukan','The bone marrow is the treasure.','f/f3/BULALO.jpg'],
+[2,'Tinola','Sinigang','Nilaga','Binakol','Chicken, ginger and green papaya or sayote.','6/62/Chicken_tinola.jpg'],
+[2,'Pinakbet','Chopsuey','Dinengdeng','Laing','Vegetables with bagoong, from Ilocos.','c/cf/Pinakbet_ni_Lakay_Jesse.jpg'],
+[2,'Bicol Express','Ginataang manok','Laing','Pork curry','Pork, coconut milk and a lot of chili.','e/e8/Bicol_Express.jpg'],
+[2,'Laing','Pinakbet','Ginisang kangkong','Dinengdeng','Dried taro leaves in coconut milk.','5/59/Laing,_Bicolano_dish.jpg'],
+[2,'Kaldereta','Kare-kare','Mechado','Afritada','Tomato sauce, liver spread and good memories of fiesta.','2/24/Home_cooked_Kaldereta.jpg'],
+[2,'Batchoy','Mami','Pancit Molo','Lomi','From La Paz, Iloilo City.','5/5e/Batchoy_of_Iloilo.jpg'],
+[2,'Tapa','Tocino','Longganisa','Bistek','Add sinangag and itlog, and it becomes tapsilog.','b/b9/Beef_tapa_with_steamed_rice_and_sliced_tomato_and_cucumber.jpg'],
+[2,'Tocino','Tapa','Ham','Longganisa','Sweet, red and sticky.','c/c3/Tocino.jpg'],
+[2,'Kinilaw','Ceviche salad','Ensaladang talong','Paksiw na isda','Raw fish “cooked” in vinegar.','e/ef/Kinilaw_of_Northern_Mindanao.jpg'],
+[2,'Ube halaya','Biko','Kalamay','Taro cake','It takes strong arms to stir.','b/ba/Ube_halaya,_Filipino_dessert.jpg'],
+[2,'Sapin-sapin','Kutsinta','Biko','Pichi-pichi','Sapin means layer.','5/51/Sapin-sapin.jpg'],
+[2,'Kutsinta','Puto','Pichi-pichi','Palitaw','Puto’s brown best friend.','f/f2/Kutsinta.jpg'],
+[2,'Maja blanca','Leche flan','Tibok-tibok','Cassava cake','Coconut milk and corn.','7/7d/Majablanca.jpg'],
+[2,'Puto','Siopao','Kutsinta','Mamon','The best friend of dinuguan.','b/bb/Puto_in_banana_leaf.jpg'],
+[2,'Suman','Puto bumbong','Tupig','Biko','Sticky rice in a leaf.','d/d2/Mac_MG_6026.jpg'],
+[3,'Bagnet','Lechon kawali','Crispy pata','Chicharon bulaklak','Twice-fried pork belly from Ilocos.','4/4d/8097Photos_taken_2020_coronavirus_pandemic_Baliuag,_Bulacan_10.jpg'],
+[3,'Pichi-pichi','Palitaw','Kutsinta','Cassava suman','Made from grated cassava.','7/7d/09251jfFilipino_foods_fruits_Bulacan_landmarksfvf_02.jpg'],
+[3,'Puto bumbong','Suman','Kutsinta','Tupig','Purple, and steamed in bamboo.','8/8c/9466Pampanga_Tilapia_Festival_Guagua_36.jpg'],
+[3,'Arroz caldo','Champorado','Sopas','Batchoy','Rice porridge with chicken and ginger.','1/17/Home_-_Dinner.jpg']
+];
+const PLACE=[
+[1,'Chocolate Hills','Banaue Rice Terraces','Mount Pulag','Taal Volcano','In Bohol. Sorry, they are not real chocolate.','a/af/Chocolate_Hills_Bohol.JPG'],
+[1,'Mayon Volcano','Taal Volcano','Mount Apo','Mount Pinatubo','In Albay, with an almost perfect cone.','0/0f/Mount_Mayon_Cagsawa_field_view_close-up_%28Busay,_Daraga,_Albay%3B_04-21-2023%29.jpg'],
+[1,'Taal Volcano','Mayon Volcano','Mount Pinatubo','Kanlaon Volcano','In Batangas, best seen from Tagaytay.','9/93/Taal_Lake_and_Volcano,_Tagaytay,_Philippines.jpg'],
+[1,'Boracay','Siargao','Panglao','El Nido','In Aklan, home of White Beach.','c/cd/Boracay_White_Beach.png'],
+[1,'Banaue Rice Terraces','Chocolate Hills','Mount Pulag','Batanes','In Ifugao, carved by hand.','c/cc/Banaue-terrace.JPG'],
+[1,'Rizal Monument','Bonifacio Monument','Quezon Memorial','People Power Monument','In Rizal Park, Manila.','7/75/Rizal_Monument_at_Rizal_Park.jpg'],
+[1,'Underground River','Callao Cave','Hinatuan Enchanted River','Sumaguing Cave','In Puerto Princesa, Palawan.','0/09/Puerto-Princesa_Subterranean_River_National_Park-112012.jpg'],
+[1,'Magellan’s Cross','Rizal Shrine','Mount Samat Cross','Fort San Pedro','In Cebu City.','1/17/Magellan%27s_Cross_2024-07-05.jpg'],
+[1,'Hundred Islands','Coron','Siargao','Caramoan','In Alaminos, Pangasinan.','5/56/Hundred_Island_National_Park,_Pangasinan.jpg'],
+[1,'El Nido','Boracay','Puerto Galera','Camiguin','In Palawan.','c/c7/El_Nido_Bay_December_2018.jpg'],
+[1,'San Juanico Bridge','Mactan Bridge','CCLEX','Candaba Viaduct','It joins Leyte and Samar.','8/80/San_Juanico_Bridge_main_span_close-up_%28Tacloban,_Leyte%3B_09-08-2022%29.jpg'],
+[1,'SM Mall of Asia','SM Megamall','Greenbelt','Trinoma','In Pasay, by Manila Bay.','4/46/Aerial_view_of_SM_Mall_of_Asia,_MOA_Arena,_and_IKEA_Pasay_City_2025-11-30.jpg'],
+[2,'Bangui Windmills','Caparispisan Wind Farm','Pililla Wind Farm','San Lorenzo Wind Farm','Along the beach in Ilocos Norte.','c/cc/Ilocos_Norte_Bangui_Windmills_LVS.jpg'],
+[2,'Fort Santiago','Fort San Pedro','Fort Pilar','Fort Drum','In Intramuros, where Rizal was jailed.','7/7d/Fort_Santiago,_Intramuros.JPG'],
+[2,'Paoay Church','Miagao Church','Barasoain Church','Quiapo Church','In Ilocos Norte. Its big buttresses protect it from earthquakes.','1/19/Paoay_Church_and_Bell_Tower.jpg'],
+[2,'Cagsawa Ruins','The Ruins of Talisay','Dampol Bell Tower','Intramuros','In Albay, near Mayon.','5/54/Cagsawa_ruins.jpg'],
+[2,'Mount Pinatubo','Taal Volcano','Lake Holon','Mount Apo','Its crater lake formed after the 1991 eruption.','4/48/Mt_Pinatubo_trekking_-_panoramio_%285%29.jpg'],
+[2,'Kawasan Falls','Pagsanjan Falls','Tinago Falls','Maria Cristina Falls','In Badian, Cebu.','e/e9/Kawasan_Falls_Level_1,_Badian,_Cebu_in_2026.jpg'],
+[2,'Barasoain Church','San Agustin Church','Paoay Church','Manila Cathedral','In Malolos, Bulacan.','3/3e/Barasoain_Church_2023.jpg'],
+[2,'Mount Pulag','Mount Apo','Mount Makiling','Mount Banahaw','The highest mountain in Luzon.','e/e2/Panoramic_Shot_of_Mt._Pulag_Summit_and_Grassland.jpg'],
+[2,'Mount Apo','Mount Pulag','Mount Makiling','Mount Arayat','The highest mountain in the Philippines.','d/d2/Tuktok_ng_Pilipinas.jpg'],
+[2,'The Ruins of Talisay','Cagsawa Ruins','Malacañang Palace','Aguinaldo Shrine','In Negros Occidental, near Bacolod.','b/b7/The_Ruins_%28Talisay,_Negros_Occidental%29_2023-08-06.jpg'],
+[2,'Manila Cathedral','San Agustin Church','Quiapo Church','Cebu Cathedral','In Intramuros.','f/fb/Catedral_de_la_Inmaculada_Concepci%C3%B3n,_Manila,_Filipinas,_2023-08-26,_DD_21.jpg'],
+[2,'Quiapo Church','Baclaran Church','Antipolo Cathedral','Barasoain Church','Home of the Black Nazarene.','f/f2/StJohnTheBaptistParishQuiapo.jpg'],
+[2,'Batanes','Siargao','Marinduque','Boracay','The northernmost province.','9/97/Sabtang_Batanes.jpg'],
+[2,'Coron','Tagaytay','Batanes','Baguio','In northern Palawan.','8/8b/Coron_skyline_Tapyas_%28Coron,_Palwan%3B_03-16-2024%29.jpg'],
+[2,'Burnham Park in Baguio','Rizal Park in Manila','Camp John Hay','Ayala Triangle in Makati','Bring a jacket.','9/9a/Burnham_Park_Rose_Garden_with_city_hall_view_%28Baguio_City%3B_12-04-2022%29.jpg'],
+[2,'Basilica del Santo Niño','Manila Cathedral','Paoay Church','Taal Basilica','In Cebu City.','0/08/Basilica_del_Santo_Ni%C3%B1o_2024-07-05.jpg'],
+[2,'Manila City Hall','Malacañang Palace','National Museum','Post Office Building','Look for the big clock tower.','7/79/Manila_City_Hall_%28Manila%3B_07-22-2020%29.jpg'],
+[3,'Miagao Church','Paoay Church','San Agustin Church','Molo Church','In Iloilo, on the UNESCO list.','5/5f/Miagao_Church_%28Iloilo-Antique_Road,_Miagao,_Iloilo%3B_04-05-2024%29.jpg'],
+[3,'San Agustin Church','Manila Cathedral','Binondo Church','Miagao Church','In Intramuros, the oldest stone church in the country.','7/71/San_Agustin_Church,_Intramuros,_Manila_City.jpg'],
+[3,'Maria Cristina Falls','Tinuy-an Falls','Kawasan Falls','Pagsanjan Falls','In Iligan City.','3/33/Maria_Cristina_Falls_2.jpg'],
+[3,'Tinuy-an Falls','Maria Cristina Falls','Asik-Asik Falls','Kawasan Falls','In Bislig, Surigao del Sur.','1/11/Tinuy-an_Falls_in_Bislig.jpg'],
+[3,'Pagsanjan Falls','Hulugan Falls','Kawasan Falls','Tinago Falls','In Laguna.','0/02/Pagsanjan_Falls.jpg'],
+[3,'Cape Bojeador Lighthouse','Cape Bolinao Lighthouse','Basco Lighthouse','Capones Lighthouse','In Burgos, Ilocos Norte.','3/30/Cape_Bojeador_Lighthouse_Landscaped_Gardens.jpg'],
+[3,'Kapurpurawan Rock Formation','Biri Rocks','Bantay Abot Cave','Sohoton Caves','In Burgos, Ilocos Norte.','2/29/Kapurpurawan_Rock_Formation_Medium_shot_2021.jpg'],
+[3,'Aguinaldo Shrine','Rizal Shrine in Calamba','Mabini Shrine','Malacañang Palace','In Kawit, Cavite.','b/b7/AguinaldoShrinejf0944_13.JPG']
+];
+const FLAG=[
+[1,'Japan','Bangladesh','South Korea','China','The red circle is the sun.','9/9e/Flag_of_Japan.svg'],
+[1,'South Korea','Japan','North Korea','Taiwan','The circle in the middle is called the taegeuk.','0/09/Flag_of_South_Korea.svg'],
+[1,'China','Vietnam','Russia','Turkey','It has one big star and four small ones.','f/fa/Flag_of_the_People%27s_Republic_of_China.svg'],
+[1,'United States','Liberia','Malaysia','United Kingdom','It has 50 stars and 13 stripes.','9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg'],
+[1,'United Kingdom','Australia','Iceland','New Zealand','It is called the Union Jack.','a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg'],
+[1,'Canada','Switzerland','Austria','Peru','The leaf is a maple leaf.','d/d9/Flag_of_Canada_%28Pantone%29.svg'],
+[1,'France','Netherlands','Italy','Russia','Blue, white and red.','c/c3/Flag_of_France.svg'],
+[1,'Italy','Ireland','Mexico','France','Green, white and red, like pizza Margherita.','0/03/Flag_of_Italy.svg'],
+[1,'Germany','Belgium','Spain','Uganda','Black, red and gold.','b/ba/Flag_of_Germany.svg'],
+[1,'Brazil','Portugal','Jamaica','Argentina','The blue circle shows the night sky over Rio.','0/05/Flag_of_Brazil.svg'],
+[1,'India','Niger','Ireland','Pakistan','The wheel has 24 spokes.','4/41/Flag_of_India.svg'],
+[1,'Saudi Arabia','Pakistan','Iran','Libya','It has Arabic writing and a sword.','0/0d/Flag_of_Saudi_Arabia.svg'],
+[1,'Switzerland','Denmark','Austria','Georgia','It is one of only two square national flags.','0/08/Flag_of_Switzerland_%28Pantone%29.svg'],
+[1,'Vietnam','China','Morocco','North Korea','One yellow star on red.','2/21/Flag_of_Vietnam.svg'],
+[1,'Israel','Greece','Finland','Argentina','The star is the Star of David.','d/d4/Flag_of_Israel.svg'],
+[2,'Singapore','Indonesia','Turkey','Malaysia','A crescent moon and five stars.','4/48/Flag_of_Singapore.svg'],
+[2,'Indonesia','Poland','Singapore','Austria','Poland is the same, but upside down.','9/9f/Flag_of_Indonesia.svg'],
+[2,'Malaysia','United States','Liberia','Brunei','It has 14 stripes and a 14-point star.','6/66/Flag_of_Malaysia.svg'],
+[2,'Thailand','Costa Rica','Cambodia','Laos','Red, white, blue, white, red.','a/a9/Flag_of_Thailand.svg'],
+[2,'Australia','New Zealand','United Kingdom','Fiji','Its stars are white, with one large star on the left.','8/88/Flag_of_Australia_%28converted%29.svg'],
+[2,'New Zealand','Australia','United Kingdom','Samoa','Its four stars are red.','3/3e/Flag_of_New_Zealand.svg'],
+[2,'Cambodia','Thailand','Laos','Myanmar','The building is Angkor Wat.','8/83/Flag_of_Cambodia.svg'],
+[2,'Pakistan','Saudi Arabia','Turkey','Algeria','A white crescent and star on green.','3/32/Flag_of_Pakistan.svg'],
+[2,'Turkey','Tunisia','Pakistan','Singapore','A white moon and star on red.','b/b4/Flag_of_Turkey.svg'],
+[2,'United Arab Emirates','Kuwait','Jordan','Palestine','Many Filipinos work there.','c/cb/Flag_of_the_United_Arab_Emirates.svg'],
+[2,'Qatar','Bahrain','Latvia','Kuwait','Maroon, with nine white points.','6/65/Flag_of_Qatar.svg'],
+[2,'Spain','Portugal','Colombia','Andorra','Red, yellow, red.','9/9a/Flag_of_Spain.svg'],
+[2,'Mexico','Italy','Hungary','Peru','An eagle is eating a snake.','f/fc/Flag_of_Mexico.svg'],
+[2,'Argentina','Uruguay','Israel','Honduras','It has a sun with a face.','1/1a/Flag_of_Argentina.svg'],
+[2,'Greece','Israel','Uruguay','Finland','It has nine stripes.','5/5c/Flag_of_Greece.svg'],
+[2,'Sweden','Ukraine','Finland','Norway','A yellow cross on blue, the same colors as IKEA.','4/4c/Flag_of_Sweden.svg'],
+[2,'South Africa','Kenya','Jamaica','Zimbabwe','It has six colors.','a/af/Flag_of_South_Africa.svg'],
+[2,'Nepal','Bhutan','India','Tibet','It is the only national flag that is not a rectangle or square.','9/9b/Flag_of_Nepal.svg'],
+[2,'Russia','Netherlands','France','Slovakia','White, blue and red.','f/f3/Flag_of_Russia.svg'],
+[2,'Jamaica','Kenya','South Africa','Brazil','It has no red, white or blue.','0/0a/Flag_of_Jamaica.svg'],
+[3,'Denmark','Switzerland','Norway','England','It is one of the oldest national flags still in use.','9/9c/Flag_of_Denmark.svg'],
+[3,'Norway','Iceland','Denmark','Finland','A blue cross inside a white one, on red.','d/d9/Flag_of_Norway.svg'],
+[3,'Belgium','Germany','Romania','Chad','Black, yellow and red, standing up.','6/65/Flag_of_Belgium.svg'],
+[3,'Bhutan','Sri Lanka','Nepal','Wales','The dragon is called Druk.','9/91/Flag_of_Bhutan.svg'],
+[3,'Sri Lanka','Bhutan','India','Maldives','A lion is holding a sword.','1/11/Flag_of_Sri_Lanka.svg'],
+[3,'Laos','Thailand','Cambodia','Palau','The white circle is the moon over the Mekong River.','5/56/Flag_of_Laos.svg'],
+[3,'Myanmar','Lithuania','Ghana','Ethiopia','This design started in 2010.','e/ef/Flag_of_Myanmar_%28color_shades_variant%29.svg'],
+[3,'Brunei','Malaysia','Vatican City','Bhutan','Yellow is the color of the sultan.','9/9c/Flag_of_Brunei.svg'],
+[3,'Kuwait','Jordan','United Arab Emirates','Sudan','The black shape is a trapezoid.','a/aa/Flag_of_Kuwait.svg'],
+[3,'Egypt','Iraq','Yemen','Syria','The gold bird is the Eagle of Saladin.','f/fe/Flag_of_Egypt.svg'],
+[3,'Kenya','Malawi','South Sudan','Uganda','It has a Maasai shield and two spears.','4/49/Flag_of_Kenya.svg'],
+[3,'Cuba','Puerto Rico','Czech Republic','Chile','Puerto Rico’s has the colors switched.','b/bd/Flag_of_Cuba.svg'],
+[3,'Portugal','Spain','Brazil','Morocco','Magellan was born there.','a/a8/Flag_of_Portugal_%28official%29.svg'],
+[3,'Papua New Guinea','Timor-Leste','Fiji','Samoa','It has a bird of paradise.','e/e3/Flag_of_Papua_New_Guinea.svg']
+];
+const BUGTONG=[
+[1,'Isang prinsesa, nakaupo sa tasa.','Kasoy','Mangga','Bayabas','Kape','Cashew: the nut sits outside, on top of the fruit.'],
+[1,'Maliit na bahay, puno ng mga patay.','Posporo','Sementeryo','Kahon ng sapatos','Bahay-kubo','A box of matches.'],
+[1,'Isang balong malalim, punong-puno ng patalim.','Bibig','Balon','Kusina','Drawer','A mouth full of teeth.'],
+[1,'Dalawang batong itim, malayo ang nararating.','Mata','Uling','Sapatos','Gulong','Eyes can see very far.'],
+[1,'Dalawang balon, hindi malingon.','Tainga','Ilong','Batok','Bulsa','You cannot turn to see your own ears.'],
+[1,'Baboy ko sa pulo, ang balahibo’y pako.','Langka','Durian','Baboy-ramo','Rambutan','Jackfruit has a spiky skin.'],
+[1,'Heto na si Kaka, bubuka-bukaka.','Gunting','Palaka','Payong','Alimango','Scissors open wide.'],
+[1,'Nagtago si Pedro, labas ang ulo.','Pako','Pagong','Posporo','Sibuyas','A nail. Only its head shows.'],
+[1,'Hindi hari, hindi pari, ang damit ay sari-sari.','Sampayan','Artista','Manika','Tindera','A clothesline.'],
+[1,'Buto’t balat, lumilipad.','Saranggola','Paniki','Paruparo','Eroplano','A kite: bamboo bones and paper skin.'],
+[1,'Limang puno ng niyog, isa’y matayog.','Mga daliri','Bundok','Poste','Lapis','Fingers. The middle one is tallest.'],
+[1,'Ate mo, ate ko, ate ng lahat ng tao.','Atis','Nanay','Yaya','Ate Guy','Sugar apple. It starts with “ate.”'],
+[1,'Kung tawagin nila ay santo, hindi naman milagroso.','Santol','Santan','Santa Claus','Santo Niño','The fruit’s name starts with “santo.”'],
+[1,'Isang bayabas, pito ang butas.','Mukha','Bowling ball','Bahay','Flute','A face: 2 eyes, 2 ears, 2 nostrils and a mouth.'],
+[1,'Balat niya’y berde, buto niya’y itim, laman niya’y pula.','Pakwan','Papaya','Dragon fruit','Kamatis','Watermelon.'],
+[1,'Isang reynang maraming mata, nasa gitna ng mga espada.','Pinya','Langka','Rosas','Reyna ng baraha','Pineapple has many “eyes.”'],
+[1,'Sinampal ko muna bago inalok.','Sampalok','Kaaway','Itlog','Lamok','Tamarind: sampal + alok.'],
+[1,'Hayan na, hayan na, hindi mo pa makita.','Hangin','Multo','Sasakyan','Bukas','The wind.'],
+[1,'Araw-araw nabubuhay, taun-taon namamatay.','Kalendaryo','Bulaklak','Manok','Orasan','You need a new one every year.'],
+[1,'May kaibigan ako, kasama ko kahit saan ako magpunta.','Anino','Aso','Cellphone','Nanay','Your shadow.'],
+[2,'Kung kailan mo pinatay, saka pa humaba ang buhay.','Kandila','Damo','Lamok','Telebisyon','A candle lasts longer when you put it out.'],
+[2,'Nagbibigay na, sinasakal pa.','Bote','Gripo','Baka','Kurbata','You hold a bottle by the neck.'],
+[2,'May puno, walang bunga; may dahon, walang sanga.','Sandok','Halaman','Libro','Payong','A ladle.'],
+[2,'Sa araw ay bumbong, sa gabi ay dahon.','Banig','Kulambo','Kumot','Bulaklak','A sleeping mat is rolled up by day.'],
+[2,'Bumili ako ng alipin, mataas pa sa akin.','Sumbrero','Sapatos','Hagdan','Kabayo','A hat sits higher than you.'],
+[2,'Isda ko sa Mariveles, nasa loob ang kaliskis.','Sili','Bangus','Tahong','Pusit','Chili seeds look like scales inside.'],
+[2,'Nang munti pa ay paruparo, nang lumaki ay latigo.','Sitaw','Ahas','Palay','Kawayan','String beans: the flower first, then the long pod.'],
+[2,'Tatlong bundok ang tinibag, bago narating ang dagat.','Niyog','Isla','Tahong','Taal','Coconut: husk, shell, meat, then water.'],
+[2,'Nakayuko ang reyna, di nalalaglag ang korona.','Bayabas','Mangga','Saging','Rosas','Guava has a “crown” at the bottom.'],
+[2,'Lumuluha walang mata, lumalakad walang paa.','Ballpen','Ulap','Ilog','Kandila','A pen drops ink and walks on paper.'],
+[2,'Malaking supot ni Mang Jacob, kung sisidlan ay pataob.','Kulambo','Sako','Palda','Payong','A mosquito net.'],
+[2,'Isang pamalu-palo, libot na libot ng ginto.','Mais','Bat','Saging','Korona','Corn is wrapped in gold.'],
+[2,'Dumaan ang hari, nagkagatan ang mga pari.','Zipper','Tren','Ngipin','Gunting','Its teeth lock as it passes.'],
+[2,'Hinila ko ang baging, nag-ingay ang matsing.','Kampana','Gitara','Duyan','Aso','You pull the rope and the bell rings.'],
+[2,'Walang sala ay ginapos, tinapakan pagkatapos.','Sapatos','Preso','Banig','Bisikleta','You tie your shoes, then step in them.'],
+[2,'Palda ni Santa Maria, ang kulay ay iba-iba.','Bahaghari','Kurtina','Bandila','Paruparo','A rainbow.'],
+[2,'Bata pa si Nene, marunong nang manahi.','Gagamba','Mananahi','Langgam','Bubuyog','A spider makes its own web.'],
+[2,'Dala mo, dala ka, dala ka ng iyong dala.','Sapatos','Bag','Kabayo','Anino','You carry your shoes, and they carry you.'],
+[2,'Naabot na ng kamay, iginawa pa ng tulay.','Kubyertos','Hagdan','Lubid','Cellphone','Spoon and fork.'],
+[2,'Kaisa-isang plato, kita sa buong mundo.','Buwan','Orasan','Pizza','Salamin','The moon.'],
+[3,'Bahay ni San Vicente, punong-puno ng diyamante.','Granada','Langka','Simbahan','Baul','A pomegranate.'],
+[3,'Kumpul-kumpol na uling, hayon at bibitin-bitin.','Duhat','Ubas','Paniki','Sampayan','Black plums.'],
+[3,'Takot ako sa isa, matapang ako sa dalawa.','Tulay na kawayan','Aso','Multo','Kaaway','One bamboo pole is scary to cross. Two are fine.'],
+[3,'May bintana ngunit walang bubungan, may pinto ngunit walang hagdanan.','Kumpisalan','Bahay-kubo','Jeepney','Kotse','A confessional in church.'],
+[3,'Nagsaing si Hudas, kinuha ang tubig, itinapon ang bigas.','Paggata ng niyog','Pagluto ng lugaw','Paglalaba','Pagtimpla ng kape','You keep the coconut milk and throw away the pulp.'],
+[3,'Munting hayop na pangahas, aaligid-aligid sa ningas.','Gamugamo','Lamok','Langaw','Alitaptap','A moth. Remember Rizal’s story?'],
+[3,'Nang sumipot sa maliwanag, kulubot na ang balat.','Ampalaya','Lola','Pagong','Langka','Bitter melon is born wrinkled.'],
+[3,'Eto na ang magkapatid, nag-uunahang pumanhik.','Mga paa','Mga aso','Mga kamay','Mga gulong','Feet going up the stairs.'],
+[3,'Maliit pa si kumare, marunong nang humuni.','Kuliglig','Ibon','Tutubi','Sipol','A cricket.'],
+[3,'Nakatalikod na ang prinsesa, mukha’y nakaharap pa.','Balimbing','Manika','Rosas','Salamin','Star fruit looks the same from every side.']
+];
+TRICK.push(
+[1,'Bakit malungkot ang kalendaryo?','Bilang na ang mga araw niya','Wala siyang kaibigan','Luma na siya','Nakasabit lang siya','Its days are numbered.'],
+[1,'Anong hayop ang laging hindi sigurado?','Baka','Aso','Pusa','Kambing','“Baka” also means “maybe.”'],
+[1,'Anong tinapay ang hindi mo makakain ang gitna?','Donut','Pandesal','Monay','Ensaymada','There is nothing in the middle.'],
+[1,'Anong buwan pinakakonti ang tulog ng tao?','Pebrero','Disyembre','Mayo','Abril','It has the fewest nights.'],
+[1,'Anong probinsya ang nag-iisa?','Isabela','Laguna','Cebu','Quezon','It starts with “isa.”'],
+[1,'Ano ang tawag sa anak ng pusa?','Kuting','Muning','Tuta','Puspin','Not a trick at all. Did you think too hard?'],
+[1,'Kung may 3 kang mangga at hiningi ko ang isa, ilan ang mangga mo?','3, hindi kita binigyan','2','1','0','I only asked. You did not say yes.'],
+[1,'Ano ang nasa gitna ng dagat?','Letter G','Isda','Isla','Barko','D-a-G-a-t.'],
+[1,'Ano ang nasa dulo ng walis?','Letter S','Alikabok','Kamay','Sahig','W-a-l-i-S.'],
+[1,'Saan pumupunta ang ilaw kapag pinatay mo?','Wala, nandoon pa rin ang bombilya','Sa Meralco','Sa kapitbahay','Sa langit','The bulb never left.'],
+[1,'What is the first thing you do when you wake up?','Open your eyes','Check your phone','Pray','Eat breakfast','You cannot find your phone with your eyes closed.'],
+[1,'Why do birds fly south?','It is too far to walk','They like the beach','They are lost','They have relatives there','Imagine walking that far.'],
+[1,'What do you call a bear with no teeth?','A gummy bear','A baby bear','An old bear','A sad bear','Only gums!'],
+[1,'What is a cat’s favorite color?','Purr-ple','Orange','Black','Meow-roon','Purr, purr.'],
+[1,'Why did the chicken cross the road?','To get to the other side','To buy eggs','It was late for work','Jollibee was near','A classic. Run, chicken, run!'],
+[1,'Why did the tomato turn red?','It saw the salad dressing','It was angry','It was hot','It fell in love','Privacy, please.'],
+[1,'What kind of shoes do frogs wear?','Open toad','Slippers','Rubber shoes','Boots','Open toe, open toad.'],
+[1,'What do you call cheese that is not yours?','Nacho cheese','Stolen cheese','Lost cheese','Quickmelt','“Not your cheese!”'],
+[1,'What has ears but cannot hear?','Corn','A teacher','A rabbit','A lazy child','An ear of corn. The lazy child can hear, but does not listen.'],
+[1,'Which side of a chicken has the most feathers?','The outside','The left side','The right side','The back','None on the inside, please.'],
+[1,'How do you make seven even?','Remove the S','Add one','Cut it in half','Ask nicely','S-even.'],
+[1,'What word starts with E, ends with E and has only one letter in it?','Envelope','Eye','Edge','Eagle','The letter is the kind you mail.'],
+[1,'What did the zero say to the eight?','Nice belt!','You are fat!','Hello, brother!','Go on a diet!','An 8 is a 0 with a belt.'],
+[1,'What do you call a sleeping dinosaur?','A dino-snore','A T-Rest','A big problem','A museum','Snoring for millions of years.'],
+[1,'Where do cows go on Friday night?','To the moo-vies','To the farm','To McDonald’s','To church','Moo!'],
+[1,'What is the best way to keep milk from turning sour?','Leave it in the cow','Freeze it','Drink it fast','Add sugar','Always fresh.'],
+[1,'What do you call a fish with no eye?','Fsh','Blind fish','Sardines','Nemo','Take the “i” out of fish.'],
+[1,'What time is it when an elephant sits on your fence?','Time to fix the fence','Time to run','Three o’clock','Merienda time','Poor fence.'],
+[1,'What has 13 hearts but no brain?','A deck of cards','A playboy','A hospital','A love letter','There are 13 cards of hearts.'],
+[1,'What gets served but never eaten?','A tennis ball','Rice','Soup','Dessert','Volleyballs too.'],
+[1,'What do you call a pig that knows karate?','A pork chop','Lechon','Ham','Bacon Lee','Hi-ya!'],
+[1,'Why is six afraid of seven?','Because seven eight nine','Seven is bigger','Seven is ugly','They had a fight','Seven “ate” nine.'],
+[2,'Paano mo ilalagay ang elepante sa ref?','Buksan ang ref, ipasok, isara','Hiwain muna','Bumili ng mas malaking ref','Hindi pwede','Simple lang! Nobody said it was a small ref.'],
+[2,'Nasa ref na ang elepante. Paano mo ilalagay ang giraffe?','Ilabas ang elepante, ipasok ang giraffe','Isiksik sa tabi','Itupi ang leeg','Bumili ng isa pang ref','The elephant is still inside!'],
+[2,'The lion called all animals to a meeting. Who did not come?','The giraffe, it is in the ref','The monkey','The snake','The turtle, it was late','You just put it there!'],
+[2,'You must cross a river full of crocodiles. How?','Swim, the crocodiles are at the meeting','Build a boat','Run very fast','Feed them first','All animals are at the lion’s meeting.'],
+[2,'Who is bigger: Mr. Bigger, Mrs. Bigger or their baby?','The baby, a little Bigger','Mr. Bigger','Mrs. Bigger','They are the same','The baby is just a little Bigger.'],
+[2,'Which can jump higher than a building?','Any animal that jumps, buildings cannot jump','A kangaroo only','A flea only','Superman only','Have you ever seen a building jump?'],
+[2,'What English word is pronounced wrong by even the best teachers?','Wrong','Colonel','Wednesday','Pronunciation','They pronounce it “wrong.”'],
+[2,'If you throw a blue stone into the Red Sea, what will it become?','Wet','Purple','Red','A fossil','Splash.'],
+[2,'What do you get if you cross a snowman and a vampire?','Frostbite','Ice candy','A cold','Dracula on ice','Ouch, and brrr.'],
+[2,'How can a man go eight days without sleep?','He sleeps at night','Coffee','He is a call center agent','He is a robot','Days, not nights. Call center agents, do not try this.'],
+[2,'What did one wall say to the other wall?','I’ll meet you at the corner','You are so plain','Stop following me','Nice paint','That is where walls meet.'],
+[2,'Before you is a door marked “Push,” but it will not open. Why?','You are pulling','It is locked','It is broken','It is only a painting','It happens to everyone.'],
+[3,'A plane falls and every single person dies. Two people survive. How?','They were married','They had parachutes','They were crew','They were ghosts','Every “single” person.'],
+[3,'What can you put between 7 and 8 to make the result more than 7 but less than 8?','A decimal point','A plus sign','A minus sign','A zero','7.8!'],
+[3,'A man shaves many times a day but still has a beard. Who is he?','A barber','Santa Claus','A werewolf','A lazy man','He shaves other people.'],
+[3,'What is always coming but never arrives?','Tomorrow','The bus','Your salary','Your friend who is “on the way”','When it arrives, it is called today.'],
+[3,'A boy fell from a 20-foot ladder but was not hurt. Why?','He fell from the first step','He was wearing a helmet','He is Spider-Man','He landed on a pillow','Always check where he was standing.'],
+[3,'What is the capital of the Philippines, in the trickiest sense?','The letter P','Manila','Quezon City','Cebu','A capital letter!']
+);
 // category sits at index 7, a landmark's photo at index 8
-Q.push(...FOOD.map(q=>[...q,'food']),...SPOT.map(q=>[...q,'spot']),...HIST.map(q=>[...q,'hist']),...TRICK.map(q=>[...q,'trick']),...WORLD.map(([l,a,b,c,e,n,p])=>[l,'What is the name of this landmark?',a,b,c,e,n,'world',p]));
-const CATS=['Mix','MCU movies','Philippine delicacies','Philippine tourist spots','World landmarks','Philippine history','Simple trick questions'],catOf=q=>({food:2,spot:3,world:4,hist:5,trick:6})[q[7]]||1;
-const qid=q=>q[8]?'landmark '+q[2]:q[1];
-const photo=p=>{const[x,s]=p.split('@');return`https://thumb.wikimedia.org/wikipedia/commons/thumb/${x}/${s||960}px-${x.split('/')[2]}`};
+Q.push(...FOOD.map(q=>[...q,'food']),...SPOT.map(q=>[...q,'spot']),...HIST.map(q=>[...q,'hist']),...TRICK.map(q=>[...q,'trick']),...BUGTONG.map(q=>[...q,'bugtong']),...[[DISH,'What Filipino food is this?','dish'],[PLACE,'What place in the Philippines is this?','place'],[FLAG,'Which country has this flag?','flag']].flatMap(([list,ask,cat])=>list.map(([l,a,b,c,e,n,p])=>[l,ask,a,b,c,e,n,cat,p])),...WORLD.map(([l,a,b,c,e,n,p])=>[l,'What is the name of this landmark?',a,b,c,e,n,'world',p]));
+const CATS=['Mix','MCU movies','Philippine delicacies','Philippine tourist spots','World landmarks','Philippine history','Simple trick questions','Guess the Filipino dish','Guess the Philippine spot','Guess the flag','Bugtong'],PARTY=11,catOf=q=>({food:2,spot:3,world:4,hist:5,trick:6,dish:7,place:8,flag:9,bugtong:10})[q[7]]||1;
+const qid=q=>q[8]?(q[7]==='world'?'landmark':q[7])+' '+q[2]:q[1];
+// the crowd favorites: nothing hard, trick questions easy only, no movies
+const inParty=q=>q[0]<3&&![1,3].includes(catOf(q))&&(q[7]!=='trick'||q[0]===1);
+const photo=p=>{const[x,s]=p.split('@');return`https://thumb.wikimedia.org/wikipedia/commons/thumb/${x}/${s||960}px-${x.split('/')[2]}${/\.svg$/.test(x)?'.png':''}`};
 const MAX=5,$=i=>document.getElementById(i),pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3579,6 +3803,7 @@ const shake=p=>{try{navigator.vibrate?.(p)}catch{}};
 const bell=()=>{for(const at of[0,.35,.7])for(const[m,v]of[[1,.3],[2.76,.16],[5.4,.07]])tone('sine',880*m,at,1.3,v);shake([80,80,80])};
 const alarm=()=>{for(let i=0;i<4;i++){tone('sawtooth',330,i*.36,.17,.28);tone('sawtooth',233,i*.36+.18,.17,.28)}shake([350,100,350,100,350])};
 const chime=()=>{for(const[m,v]of[[1,.4],[2.76,.18],[5.4,.06]])tone('sine',1175*m,0,1.1,v);shake(200)};
+const uhoh=()=>{for(const[f,t]of[[392,0],[262,.2]]){tone('sawtooth',f,t,.17,.2);tone('square',f*1.01,t,.17,.12)}shake([90,60,220])};
 const ding=()=>{tone('square',660,0,.09,.12);tone('square',990,.1,.16,.12);shake(120)};
 
 /* winner: a short fanfare and confetti */
@@ -3626,7 +3851,7 @@ try{const n=JSON.parse(localStorage.mcuNames||'[]');if(Array.isArray(n))players=
 // questions already shown, in any difficulty, remembered between games
 try{const u=JSON.parse(localStorage.mcuUsed||'[]');if(Array.isArray(u))used=new Set(u)}catch{}
 const keepUsed=()=>{try{localStorage.mcuUsed=JSON.stringify([...used])}catch{}};
-const inCat=q=>{const c=pick('c'),d=pick('d'),k=catOf(q);return(!c||k===c)&&(k!==1?(c>1||d!==2):(d===1||(d===2)===(q[7]==='D')))};
+const inCat=q=>{const c=pick('c'),d=pick('d'),k=catOf(q);if(c===PARTY)return inParty(q);return(!c||k===c)&&(k!==1?(c>1||d!==2):(d===1||(d===2)===(q[7]==='D')))};
 const match=q=>{const lv=pick('lv');return(!lv||q[0]===lv)&&inCat(q)};
 const fresh=()=>Q.map((q,i)=>i).filter(i=>match(Q[i])&&!used.has(qid(Q[i])));
 function left(){
@@ -3640,7 +3865,7 @@ const score=p=>S.set?S.set.reduce((s,c)=>s+(c.win.includes(p)?worth(c):0),0):0;
 const key=()=>S.set?`${S.g}.${S.i}.${cur().t}`:'';
 // only photos from Wikimedia are ever shown; a second address is tried if the first fails
 const OKPIC='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
-function setPic(id,u){const g=$(id),m=g.querySelector('img');if(typeof u!=='string'||!u.startsWith(OKPIC))u='';g.hidden=!u;if(m.dataset.u===u)return;m.dataset.u=u;
+function setPic(id,u){const g=$(id),m=g.querySelector('img');if(typeof u!=='string'||!u.startsWith(OKPIC))u='';g.hidden=!u;g.classList.toggle('flag',/\/Flag_of_/.test(u));if(m.dataset.u===u)return;m.dataset.u=u;
   if(!u)return m.removeAttribute('src');
   let n=0;m.onerror=()=>{if(++n<6)setTimeout(()=>{if(m.dataset.u===u)m.src=(n%2?u.replace('//thumb.','//upload.'):u)+'?try='+n},n*600)};m.src=u}
 function show(){
@@ -3674,7 +3899,9 @@ function begin(){
   if(!players.length){S={view:'start'};show();$('msg').textContent='Add a player or have a phone join first.';return}
   const pool=fresh();
   if(!pool.length){S={view:'start'};show();$('left').scrollIntoView({block:'center'});return}
-  const ids=mix(pool).slice(0,pick('n')).sort((a,b)=>Q[a][0]-Q[b][0]);
+  // mixes take turns between categories, so no single one takes over
+  let ids=mix(pool);if(!(pick('c')%PARTY)){const g={};for(const i of ids)(g[catOf(Q[i])]??=[]).push(i);const row=mix(Object.values(g));ids=[];for(let k=0;ids.length<pool.length;k++)for(const a of row)if(k<a.length)ids.push(a[k])}
+  ids=mix(ids.slice(0,pick('n'))).sort((a,b)=>Q[a][0]-Q[b][0]);
   for(const p of players)p.v=null;
   S={view:'game',g:uid(),i:0,secs:pick('t'),set:ids.map(q=>({q,o:mix([2,3,4,5]),out:[],shown:false,run:false,win:[],bad:[],buzz:[],t:0,left:pick('t')}))};
   show();draw();scrollTo(0,0);
@@ -3683,16 +3910,17 @@ function draw(){
   const c=cur(),q=Q[c.q],last=S.i+1===S.set.length;
   if(!used.has(qid(q))){used.add(qid(q));keepUsed()}
   $('count').textContent=c.tie?'Tie breaker!':`Question ${S.i+1} of ${total()}`;
-  $('worth').textContent=`${pick('c')?'':CATS[catOf(q)]+', '}${['','Easy','Medium','Hard'][q[0]]}, ${worth(c)} points`;
+  $('worth').textContent=`${pick('c')%PARTY?'':CATS[catOf(q)]+', '}${['','Easy','Medium','Hard'][q[0]]}, ${worth(c)} points`;
   $('dots').innerHTML=S.set.map((x,i)=>`<i class="${i===S.i?'c':x.shown?'y':''}"></i>`).join('');
   setPic('hpic',q[8]&&photo(q[8]));if(q[8])$('hpic').querySelector('a').href='https://commons.wikimedia.org/wiki/File:'+q[8].split('@')[0].split('/')[2];
   $('q').textContent=q[1];
   $('ans').replaceChildren(...c.o.map((k,i)=>{
     const l=el('li',null,k===2?'ok':c.out.includes(k)?'out':'');
     l.append(el('i','ABCD'[i]),el('span',q[k]));if(k===2)l.append(el('em','Correct'));return l}));
+  hints();
   $('note').replaceChildren(q[6]);
   $('clock').hidden=c.run||c.shown;
-  $('half').hidden=c.shown||c.out.length>0||c.buzz.length>0;
+  $('half').hidden=isFlag(c)||c.shown||c.out.length>0||c.buzz.length>0;
   $('prev').disabled=!S.i;$('prev').hidden=!S.i;$('next').classList.toggle('dimmed',!c.run&&!c.shown);
   board();clearInterval(tick);$('bar').hidden=!S.secs||c.shown;meter();
   // the clock stops at the first buzz
@@ -3709,6 +3937,15 @@ function tieBreak(tied){
     pool=[fresh().filter(i=>!inGame.has(i)),ok.filter(i=>!inGame.has(i)&&!used.has(qid(Q[i]))),ok.filter(i=>!inGame.has(i)),ok].find(a=>a.length);
   S.set.push({q:mix(pool)[0],o:mix([2,3,4,5]),out:[],shown:false,run:false,win:[],bad:[],buzz:[],t:0,left:S.secs,tie:tied});go(1);
 }
+// flags have letters to reveal instead of choices
+const words=(s,make)=>{let i=0;return s.split(' ').map(w=>{const g=el('span');for(const ch of w)g.append(make(ch,i++));i++;return g})};
+const isFlag=c=>Q[c.q][7]==='flag';
+function hints(){
+  const c=cur(),on=isFlag(c);$('hint2').hidden=!on;$('ans').hidden=on;if(!on)return;
+  $('ht').replaceChildren(...words(Q[c.q][2],(ch,i)=>{const b=el('button',ch.toUpperCase(),c.hint?.includes(i)?'on':'');b.setAttribute('aria-pressed',!!c.hint?.includes(i));
+    b.onclick=()=>{c.hint=c.hint?.includes(i)?c.hint.filter(x=>x!==i):[...(c.hint||[]),i];hints();$('ht').querySelectorAll('button')[[...$('ht').querySelectorAll('button')].length?i-(Q[c.q][2].slice(0,i).split(' ').length-1):0]?.focus({preventScroll:true});pub()};return b}));
+}
+const masked=c=>isFlag(c)?[...Q[c.q][2]].map((ch,i)=>ch===' '?' ':c.hint?.includes(i)?ch.toUpperCase():'_').join(''):'';
 function judge(p,list){
   const c=cur(),on=!c[list].includes(p);
   c.win=c.win.filter(x=>x!==p);c.bad=c.bad.filter(x=>x!==p);if(on)c[list].push(p);
@@ -3727,8 +3964,9 @@ function board(){
     const p=players[i],a=el('article'),hd=el('header'),z=c.buzz.findIndex(b=>b.p===i),b=c.buzz[z],d=el('div');a.dataset.p=i;
     if(b)hd.append(el('i',nth(z)));hd.append(el('span',p.n),el('b',score(i)));
     const t=b?'Buzzed':p.id?(online.has(p.id)?'Hasn’t buzzed':'Phone disconnected'):'Playing without a phone';
+    const jump=p.w?` Too early: ${p.w} ${p.w===1?'warning':'warnings'}`:'';
     for(const[x,l,m]of[['r','win','Right'],['w','bad','Wrong']]){const k=el('button',m,x);k.setAttribute('aria-pressed',c[l].includes(i));k.setAttribute('aria-label',`${p.n}: ${m}`);k.onclick=()=>judge(i,l);d.append(k)}
-    a.append(hd,el('p',t),d);return a}));
+    a.append(hd,el('p',t+(jump?'.'+jump:'')),d);return a}));
   pub();
 }
 function go(d){S.i+=d;draw();$('q').focus({preventScroll:true});scrollTo(0,0)}
@@ -3746,7 +3984,7 @@ function finish(){
 let queued=false;
 function pub(){if(role!=='host'||!room||queued)return;queued=true;setTimeout(()=>{queued=false;if(role!=='host')return;
   const m={h:host,v:S.view,hk:honks,no:refused};
-  if(S.set){const c=cur();Object.assign(m,{k:key(),i:S.i+1,n:total(),pic:Q[c.q][8]?photo(Q[c.q][8]):'',nx:(x=>x&&Q[x.q][8]?photo(Q[x.q][8]):'')(S.set[S.i+1]),tie:!!c.tie,open:open(c),run:c.run||c.shown})}
+  if(S.set){const c=cur();Object.assign(m,{k:key(),i:S.i+1,n:total(),hint:masked(c),pic:Q[c.q][8]?photo(Q[c.q][8]):'',nx:(x=>x&&Q[x.q][8]?photo(Q[x.q][8]):'')(S.set[S.i+1]),tie:!!c.tie,open:open(c),run:c.run||c.shown})}
   m.ps=players.map((p,i)=>{const z=S.set?cur().buzz.findIndex(b=>b.p===i):-1;return{n:p.n,id:p.id,s:score(i),z,v:p.v||null,out:!!(S.set&&cur().tie&&!cur().tie.includes(i))}});
   room.emit('state',m).catch(e=>{if(e?.code==='not_permitted'){roomState='off';net()}})},30)}
 
@@ -3767,7 +4005,7 @@ function hear(list){
       else players.push(p={n});
       p.id=x.id;ch=true;
     }
-    p.j=x.j;delete refused[x.id];
+    p.j=x.j;delete refused[x.id];const w=Math.max(0,x.w|0);if(p.w!==w){p.w=w;ch=true}
     if(S.view==='game'&&x.k===key()){
       const c=cur(),i=players.indexOf(p);
       if((!c.tie||c.tie.includes(i))&&!c.buzz.some(b=>b.p===i)&&open(c)){c.buzz.push({p:i});ch=true;if(c.buzz.length===1)first=true}
@@ -3778,7 +4016,7 @@ function hear(list){
 }
 
 /* ---------- player's phone ---------- */
-let me={id:uid(),name:'',j:''},H=null,Ht=0,lastV,lastGo='',partied=false,lastHonk=0,mine={k:''};
+let me={id:uid(),name:'',j:''},H=null,Ht=0,lastV,lastGo='',partied=false,lastHonk=0,hintK='',hintN=0,warns=0,scold='',mine={k:''};
 try{me.id=sessionStorage.mcuId||(sessionStorage.mcuId=me.id);$('jname').value=sessionStorage.mcuName||''}catch{}
 function joinGame(){
   me.name=clean($('jname').value);const code=$('jcode').value.replace(/\D/g,'');if(code.length!==4){$('jmsg').textContent='Type the 4-digit game code.';return}if(!me.name){$('jmsg').textContent='Type your name first.';return}
@@ -3787,7 +4025,7 @@ function joinGame(){
   try{sessionStorage.mcuName=me.name}catch{}
   tell();room?.connect(code);show();phone();
 }
-function tell(){room?.presence({id:me.id,name:me.name,j:me.j,k:mine.k||null}).catch(()=>{})}
+function tell(){room?.presence({id:me.id,name:me.name,j:me.j,k:mine.k||null,w:warns}).catch(()=>{})}
 function quit(m){calm();room?.presence({id:null,name:null,j:null,k:null}).catch(()=>{});room?.close();role='join';show();$('jmsg').textContent=m||''}
 function state(msg){
   const d=msg.data;if(role!=='join2'||!d||typeof d!=='object'||!Array.isArray(d.ps))return;
@@ -3798,6 +4036,9 @@ function state(msg){
   const s=p.v?.s||'';
   if(lastV!==undefined&&s!==lastV&&p.v?.ok!=null)p.v.ok?bell():alarm();
   lastV=s;
+  const shown=typeof d.hint==='string'?d.hint.replace(/[_ ]/g,'').length:0;
+  if(d.k===hintK&&shown>hintN)tone('sine',1320,0,.12,.2),tone('sine',1760,.09,.18,.2); // a new letter
+  hintK=d.k;hintN=shown;
   if(d.v==='game'&&d.open&&!p.out&&lastGo!==d.k){lastGo=d.k;chime()}
   if(d.v!=='end'){partied=false;calm()}else if(!partied){partied=true;if(d.ps.some(x=>x.s>0))party()}
   else if(d.hk>lastHonk)horn(); // the host honked: same horn and confetti here
@@ -3810,23 +4051,39 @@ let joinedAt=0,sig='',ahead='';
 function phone(){
   const d=H,p=d?.ps.find(p=>p.id===me.id),live=p&&d.v==='game';
   // redraw only on change, so a tap is never lost to a rebuild
-  const s=JSON.stringify([d,mine,roomState]);if(s===sig)return;sig=s;
+  const s=JSON.stringify([d,mine,roomState,scold]);if(s===sig)return;sig=s;
   $('pname').textContent=p?.n||me.name;$('pscore').textContent=p?p.s:'';
-  const v=live&&p.v?.k===d.k&&p.v.ok!=null?(p.v.ok?'right':'wrong'):'';$('phone').dataset.v=v;
+  const v=live&&p.v?.k===d.k&&p.v.ok!=null?(p.v.ok?'right':'wrong'):'';$('phone').dataset.v=scold?'scold':v;
   const in_=live&&(p.z>=0||mine.k===d.k),up=p?d.ps.filter(x=>x.s>p.s).length:0;
-  $('stat').textContent=roomState==='off'?'Connection lost':!d?'Looking for the host…':!p?'Joining…':d.v==='start'?'You’re in! Waiting for the host'
+  $('stat').textContent=scold?scold:roomState==='off'?'Connection lost':!d?'Looking for the host…':!p?'Joining…':d.v==='start'?'You’re in! Waiting for the host'
     :d.v==='end'?ending(d,p,up)
     :p.out?`Tie breaker: ${d.ps.filter(x=>!x.out).map(x=>x.n).join(' vs ')}`
     :v?(p.v.ok?'Correct!':'Wrong!'):in_?(p.z===0?'You’re first! Say your answer':p.z>0?`You’re ${nth(p.z)}. Wait for your turn`:'Buzzed!'):d.open?'GO! Buzz now':!d.run?`${d.tie?'Tie breaker':`Question ${d.i} of ${d.n}`}: ${d.pic?'look':'listen'} and wait for GO`:'Time’s up!';
+  const hp=live&&typeof d.hint==='string'?d.hint:'';$('pt').hidden=!hp;
+  $('pt').replaceChildren(...(hp?words(hp,ch=>el('b',ch==='_'?'':ch,ch==='_'?'':'on')):[]));
   setPic('ppic',live?d.pic:'');$('phone').classList.toggle('look',!!(live&&d.pic));
   if(live&&typeof d.nx==='string'&&d.nx.startsWith(OKPIC)&&ahead!==d.nx){ahead=d.nx;new Image().src=d.nx} // load the next photo early
-  $('buzz').hidden=!live||p.out;$('buzz').disabled=!live||in_||!d.open;$('buzz').className=in_?'in':'';
+  $('buzz').hidden=!live||p.out;const wait=!!live&&!in_&&!d.run&&!p.out; // locked, but it still feels early taps
+  $('buzz').disabled=!live||in_||!(d.open||wait);$('buzz').setAttribute('aria-disabled',wait);$('buzz').className=in_?'in':wait?'wait':'';
+  if(!wait&&park){unpark();if(d.open)warn('Lift your finger, then buzz!')}
   $('buzz').textContent=live&&p.z>=0?nth(p.z):in_?'…':live&&!d.run?'Wait':'Buzz!';
   $('sh').hidden=!p;$('sc').replaceChildren(...(p?[...d.ps].sort((a,b)=>b.s-a.s):[]).map(x=>{const l=el('li',null,x.id===me.id?'me':'');
     l.append(el('i',1+d.ps.filter(y=>y.s>x.s).length),el('span',x.n),el('b',x.s));return l}));
 }
 // pointerdown is faster than click; click covers keyboards
-const hit=()=>{if($('buzz').disabled||!H)return;mine={k:H.k};tell();shake(60);phone()};
+// parked or spamming fingers before GO get a warning tone
+let taps=[],park=0,scoldT;
+const unpark=()=>{clearTimeout(park);park=0};
+const warn=m=>{warns++;uhoh();scold=m;clearTimeout(scoldT);scoldT=setTimeout(()=>{scold='';phone()},1600);tell();phone()};
+const early=()=>{
+  const n=Date.now();taps=[...taps.filter(t=>n-t<2000),n];unpark();
+  const lean=()=>{park=setTimeout(lean,1500);warn('Finger off the buzzer!')};park=setTimeout(lean,600);
+  if(taps.length>=3){taps=[];warn('No spamming! Wait for GO')}};
+for(const e of['pointerup','pointercancel','blur'])addEventListener(e,unpark);
+$('buzz').oncontextmenu=e=>e.preventDefault();
+const hit=e=>{if($('buzz').disabled||!H)return;
+  if($('buzz').classList.contains('wait')){if(e?.type==='pointerdown')early();return}
+  mine={k:H.k};scold='';tell();shake(60);phone()};
 $('buzz').onpointerdown=hit;$('buzz').onclick=hit;
 
 /* ---------- wiring ---------- */
@@ -3858,8 +4115,8 @@ $('back').onclick=()=>{S.view='game';show();go(0)};
 $('home').onclick=()=>{S={view:'start'};show();scrollTo(0,0)};
 setInterval(()=>{pub();if(role==='join2'&&H&&Date.now()-Ht>9000){H=null;phone()}},2000);
 try{for(const[k,v]of Object.entries(JSON.parse(localStorage.mcuSet||'{}'))){const e=document.querySelector(`[name="${k}"][value="${+v}"]`);if(e)e.checked=true}}catch{}
-const boot=d=>{if(d?.role==='host'){role='host';players=d.players;S=d.S;gone=d.gone||[];for(const u of d.used||[])used.add(u)}show();if(S.view==='game')draw();if(S.view==='end')finish();const m=/^#join-(\d{4})$/.exec(location.hash);if(m&&role===''){role='join';$('jcode').value=m[1];show()}};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>role==='host'?{role,players,S,gone,used:[...used]}:{});
+const boot=d=>{if(d?.role==='host'){role='host';players=d.players;S=d.size===Q.length?d.S:{view:'start'};gone=d.gone||[];for(const u of d.used||[])used.add(u)}show();if(S.view==='game')draw();if(S.view==='end')finish();const m=/^#join-(\d{4})$/.exec(location.hash);if(m&&role===''){role='join';$('jcode').value=m[1];show()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>role==='host'?{role,players,S,gone,used:[...used],size:Q.length}:{});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 const HOME='https://benjoobs.github.io/Tuneyerguitah/mcu-quiz.html';
 let gcode='';
