@@ -72,10 +72,11 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <label><input type="radio" name="c" value="3"><span>Philippine tourist spots</span></label>
 <label><input type="radio" name="c" value="4"><span>World landmarks (photos)</span></label>
 <label><input type="radio" name="c" value="5"><span>Philippine history</span></label>
-<label><input type="radio" name="c" value="6"><span>Simple trick questions</span></label>
+<label><input type="radio" name="c" value="6"><span>Simple trick questions (English)</span></label>
 <label><input type="radio" name="c" value="7"><span>Guess the Filipino dish (photos)</span></label>
 <label><input type="radio" name="c" value="8"><span>Guess the Philippine spot (photos)</span></label>
 <label><input type="radio" name="c" value="9"><span>Guess the flag (photos)</span></label>
+<label><input type="radio" name="c" value="12"><span>Tagalog trick questions</span></label>
 <label><input type="radio" name="c" value="10"><span>Bugtong (Pinoy riddles)</span></label>
 <label><input type="radio" name="c" value="0"><span>Mix of everything</span></label></div></fieldset>
 <fieldset><legend>Difficulty</legend><div class="opts">
@@ -3727,16 +3728,6 @@ const BUGTONG=[
 [3,'Nakatalikod na ang prinsesa, mukha’y nakaharap pa.','Balimbing','Manika','Rosas','Salamin','Star fruit looks the same from every side.']
 ];
 TRICK.push(
-[1,'Bakit malungkot ang kalendaryo?','Bilang na ang mga araw niya','Wala siyang kaibigan','Luma na siya','Nakasabit lang siya','Its days are numbered.'],
-[1,'Anong hayop ang laging hindi sigurado?','Baka','Aso','Pusa','Kambing','“Baka” also means “maybe.”'],
-[1,'Anong tinapay ang hindi mo makakain ang gitna?','Donut','Pandesal','Monay','Ensaymada','There is nothing in the middle.'],
-[1,'Anong buwan pinakakonti ang tulog ng tao?','Pebrero','Disyembre','Mayo','Abril','It has the fewest nights.'],
-[1,'Anong probinsya ang nag-iisa?','Isabela','Laguna','Cebu','Quezon','It starts with “isa.”'],
-[1,'Ano ang tawag sa anak ng pusa?','Kuting','Muning','Tuta','Puspin','Not a trick at all. Did you think too hard?'],
-[1,'Kung may 3 kang mangga at hiningi ko ang isa, ilan ang mangga mo?','3, hindi kita binigyan','2','1','0','I only asked. You did not say yes.'],
-[1,'Ano ang nasa gitna ng dagat?','Letter G','Isda','Isla','Barko','D-a-G-a-t.'],
-[1,'Ano ang nasa dulo ng walis?','Letter S','Alikabok','Kamay','Sahig','W-a-l-i-S.'],
-[1,'Saan pumupunta ang ilaw kapag pinatay mo?','Wala, nandoon pa rin ang bombilya','Sa Meralco','Sa kapitbahay','Sa langit','The bulb never left.'],
 [1,'What is the first thing you do when you wake up?','Open your eyes','Check your phone','Pray','Eat breakfast','You cannot find your phone with your eyes closed.'],
 [1,'Why do birds fly south?','It is too far to walk','They like the beach','They are lost','They have relatives there','Imagine walking that far.'],
 [1,'What do you call a bear with no teeth?','A gummy bear','A baby bear','An old bear','A sad bear','Only gums!'],
@@ -3759,10 +3750,6 @@ TRICK.push(
 [1,'What gets served but never eaten?','A tennis ball','Rice','Soup','Dessert','Volleyballs too.'],
 [1,'What do you call a pig that knows karate?','A pork chop','Lechon','Ham','Bacon Lee','Hi-ya!'],
 [1,'Why is six afraid of seven?','Because seven eight nine','Seven is bigger','Seven is ugly','They had a fight','Seven “ate” nine.'],
-[2,'Paano mo ilalagay ang elepante sa ref?','Buksan ang ref, ipasok, isara','Hiwain muna','Bumili ng mas malaking ref','Hindi pwede','Simple lang! Nobody said it was a small ref.'],
-[2,'Nasa ref na ang elepante. Paano mo ilalagay ang giraffe?','Ilabas ang elepante, ipasok ang giraffe','Isiksik sa tabi','Itupi ang leeg','Bumili ng isa pang ref','The elephant is still inside!'],
-[2,'The lion called all animals to a meeting. Who did not come?','The giraffe, it is in the ref','The monkey','The snake','The turtle, it was late','You just put it there!'],
-[2,'You must cross a river full of crocodiles. How?','Swim, the crocodiles are at the meeting','Build a boat','Run very fast','Feed them first','All animals are at the lion’s meeting.'],
 [2,'Who is bigger: Mr. Bigger, Mrs. Bigger or their baby?','The baby, a little Bigger','Mr. Bigger','Mrs. Bigger','They are the same','The baby is just a little Bigger.'],
 [2,'Which can jump higher than a building?','Any animal that jumps, buildings cannot jump','A kangaroo only','A flea only','Superman only','Have you ever seen a building jump?'],
 [2,'What English word is pronounced wrong by even the best teachers?','Wrong','Colonel','Wednesday','Pronunciation','They pronounce it “wrong.”'],
@@ -3778,9 +3765,98 @@ TRICK.push(
 [3,'A boy fell from a 20-foot ladder but was not hurt. Why?','He fell from the first step','He was wearing a helmet','He is Spider-Man','He landed on a pillow','Always check where he was standing.'],
 [3,'What is the capital of the Philippines, in the trickiest sense?','The letter P','Manila','Quezon City','Cebu','A capital letter!']
 );
+const TAGALOG=[
+[1,'Ilang itlog ang kaya mong kainin kung walang laman ang tiyan mo?','Isa lang','Dalawa','Lima','Isang dosena','Pagkatapos ng una, may laman na ang tiyan mo.'],
+[1,'Anong ngipin ang pinakahuling tumutubo?','Pustiso','Pangil','Bagang','Ngipin sa harap','Kapag naubos na ang totoo.'],
+[1,'Anong manok ang hindi tumitilaok?','Fried chicken','Tandang','Manok na pula','Manok ni San Pedro','Unli rice pa!'],
+[1,'Anong isda ang hindi na marunong lumangoy?','Sardinas sa lata','Bangus','Tilapia','Hito','Siksikan na sila sa loob.'],
+[1,'Bakit itinataas ng manok ang isang paa kapag natutulog?','Matutumba siya kung dalawa ang itataas','Nilalamig siya','Nagpapahinga ang isa','Nagyo-yoga siya','Subukan mo ring itaas ang dalawa.'],
+[1,'Ano ang unang nangyayari sa taong nahulog sa ilog?','Nababasa','Nalulunod','Sumisigaw','Lumalangoy','Bago ang lahat, basa muna.'],
+[1,'Ano ang tawag sa taong tatlong araw nang hindi kumakain?','Gutom','Payat','Nagda-diet','Tamad','Pakainin mo na!'],
+[1,'May 10 ibon sa sanga. Tinirador ang isa at nahulog. Ilan ang natira sa sanga?','Wala','9','10','1','Lumipad na sa takot ang iba.'],
+[1,'Paano mo hahatiin nang pantay ang 5 patatas sa 6 na bata?','I-mashed potato','Hiwain sa anim','Bumili ng isa pa','Paalisin ang isang bata','Tapos sandukin na lang.'],
+[1,'Ano ang paboritong inumin ng multo?','Boo-ko juice','Kape','Gatas','Softdrinks','Boo!'],
+[1,'Anong bansa ang laging gutom?','Hungary','Turkey','Japan','Ghana','Hungry na Hungary.'],
+[1,'Anong bansa ang inihahain sa handaan?','Turkey','China','Hungary','Chile','Pabo ang turkey.'],
+[1,'Anong bansa ang madaling mabasag?','China','Japan','Russia','Finland','Ingat sa china, plato iyan.'],
+[1,'Anong bansa ang giniginaw?','Chile','Egypt','India','Kenya','Chilly!'],
+[1,'Anong bansa ang laging nagmamadali?','Russia','Spain','Norway','Cuba','Rush-a!'],
+[1,'Anong bansa ang laging ganado?','Ghana','France','Peru','Iran','May gana sa pangalan.'],
+[1,'Anong lungsod ang ayaw sa polo shirt?','Antipolo','Marikina','Quezon City','Taguig','Anti-polo!'],
+[1,'Anong lungsod ang mahilig magpasa?','Pasay','Makati','Manila','Caloocan','Pasa-y mo sa akin.'],
+[1,'Anong probinsya ang puro bata?','Bataan','Cavite','Cebu','Romblon','Bata-an.'],
+[1,'Anong probinsya ang maalat?','Pangasinan','Bukidnon','Bohol','Aurora','May asin sa gitna ng pangalan.'],
+[1,'Anong lungsod sa Leyte ang laging nagpapaalam?','Baybay','Tacloban','Ormoc','Palo','Bye-bye!'],
+[1,'Anong gulay ang palaban?','Labanos','Kangkong','Pechay','Sayote','Laban-os!'],
+[1,'Anong gulay ang laging pagod tumayo?','Upo','Kalabasa','Repolyo','Okra','Upo ka muna.'],
+[1,'Anong gulay ang laging nangungumusta?','Mustasa','Kamatis','Malunggay','Patola','Musta sa inyo?'],
+[1,'Anong gulay ang maraming tanong?','Talong','Singkamas','Bataw','Patani','Ta-long po, sir.'],
+[1,'Anong prutas ang laging umo-oo?','Papaya','Mangga','Santol','Pinya','Papaya-g ako!'],
+[1,'Anong prutas ang laging may kapartner?','Peras','Duhat','Chico','Langka','Pares-pares.'],
+[1,'Anong isda ang wala pang asawa?','Dalagang-bukid','Lapu-lapu','Tulingan','Galunggong','Dalaga pa siya.'],
+[1,'Anong isda ang pinakamayaman?','Goldfish','Dilis','Tuyo','Tawilis','Ginto ang suot.'],
+[1,'Anong aso ang hindi tumatahol at hindi nangangagat?','Hotdog','Askal','Bulldog','Tuta','Masarap pa sa pandesal.'],
+[1,'Anong hayop ang laging may dalang bagahe?','Elepante','Kabayo','Kalabaw','Kamelyo','May trunk kasi.'],
+[1,'Ano ang mas maingay sa isang baboy?','Dalawang baboy','Isang aso','Isang tren','Kapitbahay na nagvi-videoke','Oink oink times two.'],
+[1,'Aling kamay ang dapat gamitin sa paghalo ng mainit na kape?','Wala, kutsara ang gamitin','Kanan','Kaliwa','Dalawa','Aray, mainit!'],
+[1,'May kumatok na bisita. May juice, gatas at softdrinks sa ref. Ano ang una mong bubuksan?','Ang pinto','Ang juice','Ang gatas','Ang ref','Papasukin mo muna siya.'],
+[1,'Nasaan ang kakambal ng tsinelas mo?','Nasa kabilang paa','Nasa tindahan','Nasa kapitbahay','Nasa nanay mo','Kapag nasa kamay na ni nanay, takbo na!'],
+[1,'Bakit may dalang hagdan ang estudyante?','Papasok siya sa high school','Aakyat sa puno','Sira ang elevator','May pipitasin siya','High school nga kasi.'],
+[1,'Bakit dinala sa doktor ang computer?','May virus','Masakit ang ulo','Buntis','Nahimatay','Uminom ka ng maraming antivirus.'],
+[1,'Ano ang gagawin mo kapag nakakita ka ng berdeng elepante?','Hintaying mahinog','Tumakbo','Kunan ng litrato','Tumawag ng pulis','Hilaw pa kasi.'],
+[1,'Anong tawag mo sa pating na nasa swimming pool ninyo?','Huwag nang tawagin, umahon ka na','Baby shark','Isda','Bisita','Ahon na, bilis!'],
+[2,'May 7 kandilang nakasindi. Hinipan at namatay ang 3. Ilan ang matitira bukas?','3','4','7','0','Naubos na ang mga hindi hinipan.'],
+[2,'Ano ang binabasa mo araw-araw kahit hindi ka marunong magbasa?','Buhok','Diyaryo','Libro','Text','Kapag naliligo ka!'],
+[2,'Anong puno ang hindi mo pwedeng akyatin?','Punong-guro','Punong mangga','Punong niyog','Puno ng santol','Mapapatawag ka sa opisina.'],
+[2,'Anong kabayo ang nakatira sa loob ng bahay?','Kabayo ng plantsa','Kabayong puti','Tikbalang','Kabayo ng kalesa','Doon nagpaplantsa si nanay.'],
+[2,'Anong puso ang hindi tumitibok?','Puso ng saging','Puso ng nanay','Puso ng ibon','Puso ng torpe','May puso rin ang saging!'],
+[2,'Anong dila ang hindi nakakatikim?','Dila ng sapatos','Dila ng aso','Dila ng baka','Dila ng baby','Huwag mong subukang tikman.'],
+[2,'Anong ilaw ang hindi kailangan ng kuryente at marunong pang manermon?','Ilaw ng tahanan','Flashlight','Parol','Kandila','Si nanay iyan.'],
+[2,'Anong haligi ang humihilik?','Haligi ng tahanan','Haligi ng simbahan','Poste ng Meralco','Haligi ng tulay','Si tatay, tulog na.'],
+[2,'Anong bituin ang wala sa langit?','Artista','Buwan','Araw','Bulalakaw','Nasa TV sila.'],
+[2,'Anong buwan ang wala sa kalendaryo?','Ang buwan sa langit','Hunyo','Setyembre','Oktubre','Tumingala ka mamayang gabi.'],
+[2,'Anong gabi ang pwedeng iulam?','Gabi na inilalagay sa sinigang','Gabi ng lagim','Hatinggabi','Gabi-gabi','Pampalapot ng sabaw.'],
+[2,'Anong pako ang masarap gawing salad?','Pako na gulay','Pako sa dingding','Pako ng karpintero','Pakong kinakalawang','May pakong halaman.'],
+[2,'Anong tubo ang matamis?','Tubo na pinagkukunan ng asukal','Tubo ng gripo','Tubo ng tambutso','Tubo ng gas','Nginunguya, hindi kinakabit sa gripo.'],
+[2,'Anong pito ang hindi numero?','Pito ng referee','Pito sa kalendaryo','Pitong gatang','Ikapito','Prrrt! Foul!'],
+[2,'Anong bato ang nasa loob ng katawan?','Ang bato na katabi ng atay','Batong-buhay','Bato sa ilog','Bato sa daan','Uminom ng maraming tubig.'],
+[2,'Anong baga ang hindi mainit?','Baga na ginagamit sa paghinga','Baga sa ihawan','Baga ng sigarilyo','Baga ng uling','Hinga nang malalim.'],
+[2,'Anong paso ang hindi mo matataniman?','Paso sa balat','Pasong malaki','Pasong luwad','Pasong plastik','Aray! Lagyan ng ointment.'],
+[2,'Anong saya ang isinusuot?','Saya na palda','Saya ng bata','Saya sa piyesta','Tuwa','Baro’t saya!'],
+[2,'Anong araw ang walang sikat?','Araw ng mga Patay','Araw sa tanghali','Araw sa tag-init','Araw sa beach','Holiday iyan, hindi araw sa langit.'],
+[2,'Anong ulan ang hindi nakakabasa?','Ulan ng biyaya','Ambon','Ulan sa Hulyo','Buhos ng bagyo','Sana umulan pa.'],
+[2,'Anong bahay ang puno ng pulot?','Bahay-pukyutan','Bahay-kubo','Bahay-ampunan','Bahay ng langgam','Huwag kumatok, mangangagat ang may-ari.'],
+[2,'Anong ulam ang paulit-ulit ang pangalan?','Kare-kare','Adobo','Sinigang','Tinola','Kare na, kare pa.'],
+[2,'Anong hayop ang hinahanap mo sa ulo pero ayaw mong makita?','Kuto','Lamok','Ipis','Langaw','Kamot, kamot.'],
+[2,'Ano ang nasa Pasko pero wala sa Bagong Taon?','Letter K','Handa','Pamilya','Bisita','P-a-s-K-o.'],
+[2,'Ano ang nasa dulo ng pila?','Letter A','Ang huling tao','Ang guard','Ang kahera','P-i-l-A.'],
+[2,'Paano mo malalaman kung may elepanteng pumasok sa ref?','May bakas ng paa sa mantikilya','May tumutunog','Malamig ang ref','May amoy','Tingnan mo ang mantikilya.'],
+[3,'Sinong guro ang hindi kailanman pumapasok sa paaralan?','Karanasan','Punong-guro','Substitute teacher','Guro sa PE','Karanasan ang pinakamahusay na guro.'],
+[3,'Ano ang nauubos nang hindi kinakain at hindi na maibabalik?','Oras','Kanin','Load','Pera','Kaya bilisan mo nang sumagot.'],
+[3,'Anong susi ang hindi nagbubukas ng kandado pero hinahanap ng lahat?','Susi ng tagumpay','Susi ng kotse','Susi ng bahay','Susi ng baul','Sipag at tiyaga raw.'],
+[3,'Ano ang laging nasa huli?','Pagsisisi','Ang late','Ang ending','Ang dulo ng tren','Laging nasa huli ang pagsisisi.'],
+[3,'Anong tulog ang gising?','Tulog-tulugan','Idlip','Tulog-mantika','Siyesta','Lalo na kapag may iuutos si nanay.'],
+[3,'Anong utang ang hindi mababayaran ng pera?','Utang na loob','Utang sa tindahan','Utang sa bangko','5-6','Tumulong ka na lang sa iba.'],
+[3,'Anong pinto ang hindi mo mabubuksan gamit ang kamay?','Pinto ng puso','Pinto ng kotse','Pinto ng ref','Pinto ng CR','Ayiiee!'],
+[3,'Anong balat ang hindi mo matatanggal kahit kailan?','Balat sa puwet','Balat ng saging','Balat ng itlog','Balat ng kendi','Malas daw, pero huwag maniwala.'],
+[1,'Bakit malungkot ang kalendaryo?','Bilang na ang mga araw niya','Wala siyang kaibigan','Luma na siya','Nakasabit lang siya','Kawawa naman.'],
+[1,'Anong hayop ang laging hindi sigurado?','Baka','Aso','Pusa','Kambing','Baka oo, baka hindi.'],
+[1,'Anong tinapay ang hindi mo makakain ang gitna?','Donut','Pandesal','Monay','Ensaymada','Butas ang gitna.'],
+[1,'Anong buwan pinakakonti ang tulog ng tao?','Pebrero','Disyembre','Mayo','Abril','Pinakakaunti ang gabi.'],
+[1,'Anong probinsya ang nag-iisa?','Isabela','Laguna','Cebu','Quezon','Isa-bela.'],
+[1,'Ano ang tawag sa anak ng pusa?','Kuting','Muning','Tuta','Puspin','Walang daya iyan. Nag-isip ka ba nang sobra?'],
+[1,'Kung may 3 kang mangga at hiningi ko ang isa, ilan ang mangga mo?','3, hindi kita binigyan','2','1','0','Humingi lang ako. Hindi ka pa pumapayag.'],
+[1,'Ano ang nasa gitna ng dagat?','Letter G','Isda','Isla','Barko','D-a-G-a-t.'],
+[1,'Ano ang nasa dulo ng walis?','Letter S','Alikabok','Kamay','Sahig','W-a-l-i-S.'],
+[1,'Saan pumupunta ang ilaw kapag pinatay mo?','Wala, nandoon pa rin ang bombilya','Sa Meralco','Sa kapitbahay','Sa langit','Hindi umalis ang bombilya.'],
+[2,'Paano mo ilalagay ang elepante sa ref?','Buksan ang ref, ipasok, isara','Hiwain muna','Bumili ng mas malaking ref','Hindi pwede','Simple lang! Hindi ko sinabing maliit ang ref.'],
+[2,'Nasa ref na ang elepante. Paano mo ilalagay ang giraffe?','Ilabas ang elepante, ipasok ang giraffe','Isiksik sa tabi','Itupi ang leeg','Bumili ng isa pang ref','Nasa loob pa ang elepante!'],
+[2,'Nagpatawag ng meeting ang leon sa lahat ng hayop. Sino ang wala?','Ang giraffe, nasa ref pa','Ang unggoy','Ang ahas','Ang pagong, na-traffic','Ikaw ang naglagay sa kanya roon!'],
+[2,'Tatawid ka sa ilog na puno ng buwaya. Paano?','Lumangoy, nasa meeting ang mga buwaya','Gumawa ng bangka','Tumakbo nang mabilis','Pakainin muna sila','Lahat ng hayop ay nasa meeting ng leon.']
+];
 // category sits at index 7, a landmark's photo at index 8
-Q.push(...FOOD.map(q=>[...q,'food']),...SPOT.map(q=>[...q,'spot']),...HIST.map(q=>[...q,'hist']),...TRICK.map(q=>[...q,'trick']),...BUGTONG.map(q=>[...q,'bugtong']),...[[DISH,'What Filipino food is this?','dish'],[PLACE,'What place in the Philippines is this?','place'],[FLAG,'Which country has this flag?','flag']].flatMap(([list,ask,cat])=>list.map(([l,a,b,c,e,n,p])=>[l,ask,a,b,c,e,n,cat,p])),...WORLD.map(([l,a,b,c,e,n,p])=>[l,'What is the name of this landmark?',a,b,c,e,n,'world',p]));
-const CATS=['Mix','MCU movies','Philippine delicacies','Philippine tourist spots','World landmarks','Philippine history','Simple trick questions','Guess the Filipino dish','Guess the Philippine spot','Guess the flag','Bugtong'],PARTY=11,catOf=q=>({food:2,spot:3,world:4,hist:5,trick:6,dish:7,place:8,flag:9,bugtong:10})[q[7]]||1;
+Q.push(...FOOD.map(q=>[...q,'food']),...SPOT.map(q=>[...q,'spot']),...HIST.map(q=>[...q,'hist']),...TRICK.map(q=>[...q,'trick']),...TAGALOG.map(q=>[...q,'tagalog']),...BUGTONG.map(q=>[...q,'bugtong']),...[[DISH,'What Filipino food is this?','dish'],[PLACE,'What place in the Philippines is this?','place'],[FLAG,'Which country has this flag?','flag']].flatMap(([list,ask,cat])=>list.map(([l,a,b,c,e,n,p])=>[l,ask,a,b,c,e,n,cat,p])),...WORLD.map(([l,a,b,c,e,n,p])=>[l,'What is the name of this landmark?',a,b,c,e,n,'world',p]));
+const CATS=['Mix','MCU movies','Philippine delicacies','Philippine tourist spots','World landmarks','Philippine history','Simple trick questions','Guess the Filipino dish','Guess the Philippine spot','Guess the flag','Bugtong','Party mix','Tagalog trick questions'],PARTY=11,catOf=q=>({food:2,spot:3,world:4,hist:5,trick:6,dish:7,place:8,flag:9,bugtong:10,tagalog:12})[q[7]]||1;
 const qid=q=>q[8]?(q[7]==='world'?'landmark':q[7])+' '+q[2]:q[1];
 // the crowd favorites: nothing hard, trick questions easy only, no movies
 const inParty=q=>q[0]<3&&![1,3].includes(catOf(q))&&(q[7]!=='trick'||q[0]===1);
